@@ -168,7 +168,7 @@ li.k.n{border-left-color:#c58bff}li.k.n .kt{color:#c58bff}
 .calc{background:rgba(245,179,1,.08);border:1px solid var(--acc);border-radius:12px;padding:10px 12px;margin-bottom:10px}
 .calc h4{font-size:14px;margin-bottom:6px}
 #chat{padding-bottom:88px}
-.chatin{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));display:flex;gap:8px;max-width:560px;margin:0 auto;padding:8px 12px;background:var(--bg);border-top:1px solid var(--line)}
+.chatin{position:fixed;z-index:40;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));display:flex;gap:8px;max-width:560px;margin:0 auto;padding:8px 12px;background:var(--bg);border-top:1px solid var(--line)}
 .chatin input.in{margin:0;padding:12px 14px;font-size:16px;flex:1}
 .chatin .btn{width:54px;margin:0;padding:0;font-size:20px}
 .dots i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--mut);margin:0 2px;animation:bl 1s infinite}
@@ -550,16 +550,29 @@ function mergeProgress(a, b){
   out.studied = Object.assign({}, a.studied, b.studied, newer.studied);
   out.days = [...new Set([...a.days, ...b.days])];
   out.seenB = [...new Set([...a.seenB, ...b.seenB])];
+  out.ans = a.ans.n >= b.ans.n ? {...a.ans} : {...b.ans};
+  const lg = {}; a.log.concat(b.log).forEach(x => lg[x.t+"|"+x.k] = x); out.log = Object.values(lg).sort((x,y)=>x.t-y.t).slice(-120);
+  out.helps = Math.max(a.helps, b.helps); out.helpOpen = Math.max(a.helpOpen, b.helpOpen);
+  if(newer.proj || a.proj || b.proj) out.proj = newer.proj || a.proj || b.proj;
   out.ts = Math.max(a.ts||0, b.ts||0);
   return out;
 }
+/* Resumen del Proyecto eléctrico (pestaña Proyecto) para el seguimiento del administrador */
+function projSummary(){
+  try{
+    const g = JSON.parse(localStorage.getItem("proyElec2")) || {}, ck = g.ck || {};
+    const done = Object.keys(ck).filter(k => ck[k] && k.startsWith("done_")).map(k => k.slice(5));
+    return {modo: g.modo || "mono", nom: g.nom || "", mono: done.filter(x=>/^p\d+$/.test(x)), tri: done.filter(x=>/^t\d+$/.test(x)), t: Date.now()};
+  }catch(e){ return null; }
+}
+let projT = null; window.projChanged = () => { clearTimeout(projT); projT = setTimeout(syncSoon, 6000); };
 let syncT = null, syncBusy = false, syncAgain = false;
 function syncSoon(){ if(!SRV || !SESS) return; clearTimeout(syncT); syncT = setTimeout(syncNow, 1500); }
 async function syncNow(){
   if(!SRV || !SESS || !SESS.token || !db.current) return;
   if(syncBusy){ syncAgain = true; return; }
   syncBusy = true;
-  try { await api({action:"save", token:SESS.token, data:fix(db.players[db.current])}); }
+  try { await api({action:"save", token:SESS.token, data:Object.assign({}, fix(db.players[db.current]), {proj: projSummary()})}); }
   catch(e){ if(e.status===401){ setSession(null); } }
   syncBusy = false;
   if(syncAgain){ syncAgain = false; syncSoon(); }
@@ -716,7 +729,7 @@ function load(){
 }
 let db = load();
 function save(){ try { if(db.current && db.players[db.current]) db.players[db.current].ts = Date.now(); localStorage.setItem(KEY, JSON.stringify(db)); } catch(e){} if(SRV) syncSoon(); }
-function fix(p){ p.levels = p.levels||{}; p.badges = p.badges||[]; p.wrong = p.wrong||[]; p.fixed = p.fixed||0; p.bestStreak = p.bestStreak||0; p.studied = p.studied||{}; p.days = p.days||[]; p.seenB = p.seenB||p.badges.slice(); return p; }
+function fix(p){ p.levels = p.levels||{}; p.badges = p.badges||[]; p.wrong = p.wrong||[]; p.fixed = p.fixed||0; p.bestStreak = p.bestStreak||0; p.studied = p.studied||{}; p.days = p.days||[]; p.seenB = p.seenB||p.badges.slice(); p.ans = p.ans||{n:0,ok:0}; p.log = p.log||[]; p.helps = p.helps||0; p.helpOpen = p.helpOpen||0; return p; }
 const me = () => fix(db.players[db.current]);
 const total = p => Object.values(p.levels).reduce((a,l)=>a+l.score,0);
 const starsTot = p => Object.values(p.levels).reduce((a,l)=>a+l.stars,0);
@@ -1048,7 +1061,7 @@ function screenQuestion(){
 function answer(i){
   if(S.done) return;
   S.done = true;
-  const p = me(), q = S.qs[S.i], good = q.opts[i].ok;
+  const p = me(), q = S.qs[S.i], good = q.opts[i].ok; p.ans.n++;
   const btns = document.querySelectorAll(".opt");
   q.opts.forEach((o,k)=>{
     if(o.ok) btns[k].classList.add("ok");
@@ -1057,7 +1070,7 @@ function answer(i){
   });
   let gain = 0;
   if(good){
-    S.ok++; S.streak++; S.maxStreak = Math.max(S.maxStreak, S.streak);
+    S.ok++; S.streak++; S.maxStreak = Math.max(S.maxStreak, S.streak); p.ans.ok++;
     if(S.mode!=="rev"){ gain = 10 + (S.streak>=3 ? 5 : 0); if(q.cutIdx) gain = Math.ceil(gain/2); S.score += gain; }
     else p.fixed++;
     p.wrong = p.wrong.filter(t => t !== q.q);
@@ -1803,7 +1816,7 @@ function cutTwo(){
   const q = S.qs[S.i]; if(S.done || q.cutIdx) return;
   const wrong = q.opts.map((o,i)=>o.ok?-1:i).filter(i=>i>=0);
   for(let i=wrong.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [wrong[i],wrong[j]]=[wrong[j],wrong[i]]; }
-  q.cutIdx = wrong.slice(0,2); rSave();
+  q.cutIdx = wrong.slice(0,2); rSave(); try{ const p = me(); p.helps++; save(); }catch(_){}
   const btns = document.querySelectorAll(".opt");
   q.cutIdx.forEach((k,n) => setTimeout(()=>{ btns[k].classList.add("zapout"); setTimeout(()=>{ btns[k].classList.add("gone"); btns[k].disabled = true; }, 450); }, n*220));
   const b = document.querySelector(".hcut"); if(b){ b.disabled = true; b.innerHTML = `✂️ Ya descartaste 2 opciones<small>Esta pregunta vale la mitad de puntos</small>`; }
@@ -1918,7 +1931,14 @@ function rankCheck(a){
   if(b.n > 1 && b.pos < a.pos) ups.push({e:"📈", n:`Subiste al puesto #${b.pos} del ranking`});
   if(ups.length) setTimeout(()=>celebrate(ups, ups.length>1 ? "¡Subiste de ranking y de rango!" : (ups[0].e==="📈" ? "¡Subiste de ranking!" : "¡Subiste de rango!")), 400);
 }
-{ const f0 = finish; finish = function(){ try{ const p=me(), d=new Date().toISOString().slice(0,10); if(!p.days.includes(d)) p.days.push(d); }catch(_){} const a = rankSnap(); const r = f0.apply(this, arguments); rankCheck(a); return r; }; }
+{ const f0 = finish; finish = function(){
+  let L = null;
+  try{ const p=me(), d=new Date().toISOString().slice(0,10); if(!p.days.includes(d)) p.days.push(d);
+       L = {t:Date.now(), m:S.mode, k:String(S.id), pct:Math.round(S.ok/S.qs.length*100), sc:S.score, n:S.qs.length}; }catch(_){}
+  const a = rankSnap(); const r = f0.apply(this, arguments);
+  try{ if(L){ const p=me(); p.log.push(L); p.log = p.log.slice(-120); save(); } }catch(_){}
+  rankCheck(a); return r; }; }
+document.addEventListener("toggle", e => { if(e.target.classList && e.target.classList.contains("ayuda") && e.target.open){ try{ const p=me(); p.helpOpen++; save(); }catch(_){} } }, true);
 
 /* ============ INICIO ============ */
 if(!SRV){ try{ window.parent!==window && window.parent.__authed && window.parent.__authed(); }catch(_){} }
