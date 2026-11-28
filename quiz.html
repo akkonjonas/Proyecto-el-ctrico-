@@ -372,6 +372,16 @@ li.k.n{border-left-color:#c58bff}li.k.n .kt{color:#c58bff}
 .rstep.fut .rfig{filter:grayscale(1);opacity:.45}
 .cb .ce .rfig{display:block}
 @media(prefers-reduced-motion:reduce){.stat.rgo .rfig,.raura,.rfw,.rbar i{animation:none}}
+
+.licw{background:color-mix(in srgb,var(--acc) 12%,var(--card));border:1px solid var(--acc);border-radius:12px;padding:10px 12px;font-size:13.5px;margin:-4px 0 14px;animation:tribIn .4s ease both}
+.licx{text-align:center;padding:40px 10px 20px;animation:tribIn .5s ease both}
+.licx-i{position:relative;display:inline-block;margin-bottom:10px}
+.licx-i svg{width:96px;height:96px}.licx-i circle{fill:var(--card);stroke:var(--bad);stroke-width:1.2}.licx-i path{fill:#ffd23f;opacity:.35}
+.licx-i span{position:absolute;right:-6px;bottom:-4px;font-size:38px;animation:lockShake 2.4s ease-in-out infinite}
+@keyframes lockShake{0%,70%,100%{transform:none}75%{transform:rotate(-14deg)}80%{transform:rotate(12deg)}85%{transform:rotate(-8deg)}90%{transform:rotate(5deg)}}
+.licx h1{font-size:26px;margin:6px 0 10px;color:var(--bad)}
+.licx p{color:var(--mut);font-size:15px;line-height:1.5;margin:0 0 10px}.licx p b{color:var(--txt)}
+.licx .btn{margin-top:10px}
 </style>
 </head>
 <body>
@@ -648,6 +658,7 @@ function bioError(e){
 async function finishLogin(name, token){
   setSession({name, token, off: !token});
   try { localStorage.setItem("electro_lastname", name); } catch(e){}
+  if(!(await licGate(name))) return;
   try { window.parent !== window && window.parent.__authed && window.parent.__authed(); } catch(_){}
   LFORM = false; LMODE = "in";
   try { await pullAndMerge(); } catch(e){ db.current = name; if(!db.players[name]) db.players[name] = newPlayer(); save(); }
@@ -786,6 +797,7 @@ function hubCard(ico, title, sub, act, hl){
 
 /* ---------- INICIO: la ruta de estudio en el orden pedido ---------- */
 function screenHome(){
+  setTimeout(licMaybe, 50);
   if(needLogin()) return;
   setNav("home");
   const p = me(), pts = total(p);
@@ -798,6 +810,7 @@ function screenHome(){
   <div class="top"><div class="brand">Electro <span>Quiz</span></div>
     <button class="chip" onclick="logout()" style="cursor:pointer">👤 <b>${esc(db.current)}</b></button></div>
   <div class="hello"><h2>Hola, ${esc(db.current)}</h2><p>Todo está abierto: elegí por dónde seguir. Se aprueba con ${PASS}% o más.</p></div>
+  ${licWarnHTML()}
   <div class="stats s4">
     <button class="stat rgo" onclick="statTap(this, screenRango)">${rankFig(rankIdx(pts), 34)}<small>${titleFor(pts)}</small></button>
     <button class="stat pts" onclick="ptsTap(this)"><b>${pts}</b><small>Puntos</small></button>
@@ -1922,6 +1935,64 @@ function screenRango(){
   window.scrollTo(0,0);
 }
 
+
+/* ---------- LICENCIA: vencimiento controlado desde EJS Admin ---------- */
+let LIC = null; try { LIC = JSON.parse(localStorage.getItem("electro_lic")); } catch(_){}
+const ADMURL = () => CFG.API.replace(/\/functions\/v1\/[^/?#]+\/?$/, "/functions/v1/electro-admin");
+async function licFetch(name){
+  if(!SRV) return null;
+  try{
+    const r = await fetch(ADMURL(), {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify({action:"license_check", token:SESS && SESS.token, name})});
+    if(!r.ok) return null;
+    const d = await r.json(); if(!d || !d.status || d.status==="unknown") return null;
+    LIC = Object.assign({}, d, {name, t:Date.now()}); try { localStorage.setItem("electro_lic", JSON.stringify(LIC)); } catch(_){}
+    return LIC;
+  }catch(e){ return null; }
+}
+const licOf = name => LIC && String(LIC.name).toLowerCase() === String(name||"").toLowerCase() ? LIC : null;
+const licExpired = name => { const l = licOf(name); return !!(l && l.expires_at && new Date(l.expires_at) < new Date()); };
+async function licGate(name){
+  await licFetch(name);
+  if(licExpired(name)){ screenLicVencida(name); return false; }
+  return true;
+}
+function licMaybe(){
+  if(!SRV || !db.current || !SESS) return;
+  const l = licOf(db.current);
+  if(SRV && (!l || Date.now() - (l.t||0) > 10*60*1000)) licGate(db.current).then(ok => { if(ok && document.querySelector("#app .hello") && !S) { const b = document.getElementById("licw"); if(b) b.outerHTML = licWarnHTML(); } });
+  else if(licExpired(db.current)) screenLicVencida(db.current);
+}
+function licWarnHTML(){
+  const l = licOf(db.current); if(!l || !l.expires_at) return `<div id="licw"></div>`;
+  const d = Math.ceil((new Date(l.expires_at) - Date.now())/864e5);
+  if(d > 7 || d <= 0) return `<div id="licw"></div>`;
+  return `<div id="licw" class="licw">⏳ Tu licencia vence ${d===1?"mañana":"en "+d+" días"} (${new Date(l.expires_at).toLocaleDateString("es-AR")}). ${l.auto_days?"Se renueva sola.":"Pedile la renovación a tu profesor."}</div>`;
+}
+function screenLicVencida(name){
+  try { window.parent !== window && window.parent.__lockApp && window.parent.__lockApp(); } catch(_){}
+  S = null; setNav(null);
+  const l = licOf(name) || {};
+  app.innerHTML = `<div class="licx">
+    <div class="licx-i"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.2"/><path d="M13.4 4.6 7.9 13h3.8l-1.3 6.4 5.6-8.6h-3.8z"/></svg><span>🔒</span></div>
+    <h1>Licencia vencida</h1>
+    <p>Hola <b>${esc(name||"")}</b>, tu licencia de <b>Electro JS</b> venció${l.expires_at?` el <b>${new Date(l.expires_at).toLocaleDateString("es-AR")}</b>`:""}.</p>
+    <p>Pedile la renovación a tu profesor. <b>Tu progreso, tus puntos y tus premios quedan guardados.</b></p>
+    <button class="btn" id="licr" onclick="licRetry()">🔄 Ya me renovaron: volver a verificar</button>
+    <button class="btn ghost" onclick="logoutSrv()">Cerrar sesión</button>
+    <div id="licm" class="note" style="min-height:20px"></div>
+  </div>`;
+  window.scrollTo(0,0);
+}
+async function licRetry(){
+  const b = document.getElementById("licr"), m = document.getElementById("licm"); b.disabled = true; m.textContent = "Verificando…";
+  const name = db.current || (SESS && SESS.name);
+  const l = await licFetch(name);
+  if(!l){ m.textContent = "No se pudo verificar. Revisá tu conexión."; b.disabled = false; return; }
+  if(licExpired(name)){ m.textContent = "Todavía figura vencida. Pedile a tu profesor que la renueve."; b.disabled = false; return; }
+  try { window.parent !== window && window.parent.__authed && window.parent.__authed(); } catch(_){}
+  if(db.current) screenHome(); else { try { await pullAndMerge(); } catch(e){} screenHome(); }
+}
+
 /* ---------- SUBIR DE RANKING / RANGO: misma animación que los premios ---------- */
 function rankSnap(){ try{ const r = ranking(); return {pos: r.findIndex(x=>x.n===db.current)+1, n: r.length, title: titleFor(total(me()))}; }catch(_){ return null; } }
 function rankCheck(a){
@@ -1942,7 +2013,7 @@ document.addEventListener("toggle", e => { if(e.target.classList && e.target.cla
 
 /* ============ INICIO ============ */
 if(!SRV){ try{ window.parent!==window && window.parent.__authed && window.parent.__authed(); }catch(_){} }
-if(db.current && db.players[db.current] && (!SRV || (SESS && SESS.name===db.current))){ screenHome(); if(SRV) pullAndMerge().then(()=>{ if(!S && document.querySelector('.hello h2')) screenHome(); }).catch(e=>{ if(e.status===401){ setSession(null); screenLogin(); } }); }
+if(db.current && db.players[db.current] && (!SRV || (SESS && SESS.name===db.current))){ screenHome(); if(SRV) licGate(db.current); if(SRV) pullAndMerge().then(()=>{ if(!S && document.querySelector('.hello h2')) screenHome(); }).catch(e=>{ if(e.status===401){ setSession(null); screenLogin(); } }); }
 else screenLogin();
 
 
