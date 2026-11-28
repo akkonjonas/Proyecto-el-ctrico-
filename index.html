@@ -277,6 +277,27 @@ footer{border-top:1px solid var(--ln);text-align:center;color:var(--mut);font-si
 .tabs [role=tab][aria-selected=true] .tl{background:linear-gradient(100deg,#ffd23f 0 40%,#fffbe6 50%,#ffd23f 60% 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:tsweep .85s ease-out 1 both}
 @keyframes tzap{0%{transform:scale(.75);filter:none}25%{transform:scale(1.22);filter:drop-shadow(0 0 9px #ffd23f)}40%{opacity:.35}55%{opacity:1;filter:drop-shadow(0 0 11px #ffd23f)}100%{transform:none;filter:drop-shadow(0 0 3px rgba(255,210,63,.55))}}
 @keyframes tsweep{from{background-position:110% 0}to{background-position:-160% 0}}
+
+.licbar{position:sticky;top:0;z-index:22;display:flex;align-items:center;gap:8px;padding:6px max(4vw,12px);background:linear-gradient(90deg,#4a3500,#6b4d00);color:#ffe9a8;font:600 13px/1.25 Barlow,sans-serif;animation:licIn .4s ease both}
+.licbar[hidden]{display:none}
+.licbar span{flex:1;min-width:0}
+.licbar button{flex:none;border:0;border-radius:999px;padding:5px 10px;background:#ffd23f;color:#2a1f00;font:700 12.5px Barlow,sans-serif;cursor:pointer;box-shadow:0 0 0 0 rgba(255,210,63,.6);animation:licPing 2s infinite}
+.licbar.exp{background:linear-gradient(90deg,#5a1414,#7a1d1d);color:#ffd6d6}
+@keyframes licIn{from{opacity:0;transform:translateY(-100%)}}
+@keyframes licPing{70%{box-shadow:0 0 0 7px rgba(255,210,63,0)}100%{box-shadow:0 0 0 0 rgba(255,210,63,0)}}
+.tabs{top:var(--licH,0px)!important}
+#asBub{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;width:46px;height:46px;border-radius:50%;border:1.5px solid #f5b301;background:radial-gradient(circle at 35% 30%,#2a2f3a,#0f1115);box-shadow:0 6px 16px rgba(0,0,0,.35),0 0 12px rgba(245,179,1,.25);display:grid;place-items:center;padding:0;cursor:pointer;opacity:.94;animation:bubIn .5s cubic-bezier(.2,1.6,.4,1);transition:transform .15s,opacity .2s}
+#asBub[hidden]{display:none}body.inquiz #asBub{bottom:calc(78px + env(safe-area-inset-bottom))}
+#asBub:active{transform:scale(.88)}
+#asBub svg{width:26px;height:26px}#asBub .bb{fill:none;stroke:#f5b301;stroke-width:1.6;stroke-linejoin:round}#asBub .bz{fill:#ffd23f;animation:bubZap 3.2s infinite}
+@keyframes bubIn{from{transform:scale(0) rotate(-40deg);opacity:0}}
+@keyframes bubZap{0%,80%,100%{opacity:1}84%{opacity:.3}88%{opacity:1;filter:drop-shadow(0 0 4px #ffd23f)}}
+#asBack{position:fixed;inset:0;z-index:149;background:rgba(8,10,14,.55);backdrop-filter:blur(2px);animation:fadeIn .25s}
+#asBack[hidden]{display:none}
+body.asist #vQuiz{top:11vh!important;z-index:150;border-radius:18px 18px 0 0;overflow:hidden;box-shadow:0 -12px 40px rgba(0,0,0,.45);animation:asUp .35s cubic-bezier(.2,.9,.3,1)}
+body.asist{overflow:hidden}
+@keyframes asUp{from{transform:translateY(100%)}}
+@media(prefers-reduced-motion:reduce){#asBub,.licbar,body.asist #vQuiz{animation:none}}
 .tabs{transition:transform .28s ease}#vQuiz{position:fixed;left:0;right:0;bottom:0;top:var(--qtop,62px);z-index:5;background:#0f1115}#vQuiz iframe{display:block;width:100%;height:100%;border:0;background:#0f1115}.qload{position:absolute;inset:0;z-index:2;background:#0f1115;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#9aa3b2;font:500 15px Barlow,sans-serif;transition:opacity .45s}.qload.out{opacity:0;pointer-events:none}.qlogo svg{width:96px;height:96px;overflow:visible}.qlogo path{fill:#f5b301;animation:zap 1.6s infinite}.qring{fill:#171a21;stroke:#f5b301;stroke-width:1.1;stroke-dasharray:64.1;stroke-dashoffset:64.1;animation:qring 1.4s ease-out forwards}@keyframes qring{to{stroke-dashoffset:0}}.qname{font:700 30px Barlow,sans-serif;color:#fff;margin-top:6px}.qname i{font-style:normal;color:#f5b301}.qtxt{font-size:14px}.qbar{width:180px;height:4px;border-radius:2px;background:#232833;overflow:hidden;margin-bottom:26px}.qbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f5b301,#fffbe6,#f5b301);box-shadow:0 0 8px #f5b301}.qload.run .qbar i{animation:qfill 7s linear forwards}@keyframes qfill{to{width:100%}}.qload .ecp{--cpc:#8a9bab;font-size:13px}@keyframes qpulse{50%{opacity:.35;transform:scale(.9)}}body.inquiz,body.gated{overflow:hidden}body.gated #vQuiz{top:0!important;z-index:150}body.gated #qLoad{display:none}body.inquiz footer{display:none}.qload[hidden]{display:none}.tabs.hid{transform:translateY(-110%)}
 @keyframes tpop{0%{transform:scale(.7)}100%{transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.vin-r,.vin-l{animation:fadeIn .15s}.tabs [role=tab][aria-selected=true] .ti,.tabs [role=tab][aria-selected=true] .tl{animation:none}.tabs{transition:none}}
@@ -322,6 +343,9 @@ html{scroll-padding-top:72px}
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
+<div class="licbar" id="licBar" hidden><span id="licTx"></span><button id="licBtn" type="button">📲 Pedir renovación</button></div>
+<button id="asBub" type="button" aria-label="Asistente" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="bb" d="M12 3c5 0 9 3.4 9 7.6S17 18.2 12 18.2c-.9 0-1.8-.1-2.6-.3L5 20.5l1.1-3.9C4.2 15.2 3 13 3 10.6 3 6.4 7 3 12 3z"/><path class="bz" d="M12.9 6.2 9.4 11.4h2.4l-.8 3.7 3.6-5.3h-2.4z"/></svg></button>
+<div id="asBack" hidden></div>
 <nav class="tabs" role="tablist" aria-label="Secciones"><button role="tab" id="tProy" aria-selected="true" data-tab="proy"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span class="tl">Proyecto</span></button><button id="bInst" class="instb" hidden>⤓ Instalar</button><button role="tab" id="tGui" aria-selected="false" data-tab="gui"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z"/><path d="M20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/></svg><span class="tl">Guía</span></button><button role="tab" id="tMat" aria-selected="false" data-tab="mat"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 4v16"/></svg><span class="tl">Material</span></button><button role="tab" id="tGlo" aria-selected="false" data-tab="glo"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19 8.5 6h1L14 19M5.6 15h6.8"/><path d="M15 9h5l-5 9h5"/></svg><span class="tl">Glosario</span></button><button role="tab" id="tCli" aria-selected="false" data-tab="cli"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.5 6-5.5s5.4 2.1 6 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M15.8 14.6c2.4.2 4.3 2.1 4.9 5"/></svg><span class="tl">Clientes</span><span class="cnt" id="cliN" hidden></span></button><button role="tab" id="tQuiz" aria-selected="false" data-tab="quiz"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M13.4 5.6 8.6 13h3.3l-1.1 5.4 4.8-7.6h-3.3z"/></svg><span class="tl">Quiz</span></button><button id="bTheme" class="thb" aria-label="Cambiar a modo oscuro" title="Modo claro / oscuro"><svg class="ti sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="ti moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button></nav>
 <div id="vProy">
 <header class="band" style="padding-bottom:0"><div class="wrap">
@@ -436,7 +460,7 @@ let R={};
 S.z[0]={n:'Dormitorio 1',l:4,a:3,semi:0};
 const DEF=JSON.stringify(S);
 try{const g=JSON.parse(localStorage.getItem('proyElec2'));if(g&&g.c)S=Object.assign(S,g)}catch(e){}
-const save=()=>{try{localStorage.setItem('proyElec2',JSON.stringify(S))}catch(e){}};
+const save=()=>{try{localStorage.setItem('proyElec2',JSON.stringify(S))}catch(e){};try{const w=document.getElementById('qFrame');w&&w.contentWindow.projChanged&&w.contentWindow.projChanged()}catch(e){}};
 
 /* ===== Helpers de contenido ===== */
 const inp=(k,l,type='number')=>`<label for="i_${k}">${l}</label><input id="i_${k}" data-k="${k}" type="${type}" ${type==='number'?'step="any" inputmode="decimal"':''}>`;
@@ -1241,10 +1265,11 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sheet').hidden)
 $('shGo').addEventListener('click',()=>{const k=shKey;NAV.pop();closeSheet(true);const prev=curTab;tabY[prev]=shY;curTab='mat';tabRaw('mat');NAV.push(()=>{curTab=prev;tabRaw(prev);const y=tabY[prev]||0;jump(y);requestAnimationFrame(()=>jump(y))});setTimeout(()=>{const t=$('mt-'+k);if(t)t.scrollIntoView()},60)});
 document.addEventListener('click',e=>{const b=e.target.closest('.tlink');if(b){e.preventDefault();openSheet(b.dataset.ref)}});$('tCli').addEventListener('click',()=>tab('cli'));$('tQuiz').addEventListener('click',()=>tab('quiz'));
 function quizTop(){const b=document.querySelector('.tabs');document.documentElement.style.setProperty('--qtop',Math.max(0,Math.round(b.getBoundingClientRect().bottom))+'px')}
-function quizShow(on){$('vQuiz').hidden=!on;$('tQuiz').setAttribute('aria-selected',on);document.body.classList.toggle('inquiz',on);if(!on)return;document.querySelector('.tabs').classList.remove('hid');quizTop();setTimeout(quizTop,300);
+function quizShow(on){if(document.body.classList.contains('asist'))asistClose(true);$('vQuiz').hidden=!on;$('tQuiz').setAttribute('aria-selected',on);document.body.classList.toggle('inquiz',on);bubSync();if(!on)return;document.querySelector('.tabs').classList.remove('hid');quizTop();setTimeout(quizTop,300);
+ if(qSeen){$('qLoad').hidden=true;ensureQuizFrame();return}qSeen=true;
  const L=$('qLoad'),run=++qRun;qTm=false;clearTimeout(qT1);L.hidden=false;L.classList.remove('out','run');void L.offsetWidth;L.classList.add('run');qT1=setTimeout(()=>{if(run!==qRun)return;qTm=true;qDone()},7000);ensureQuizFrame()}
 function ensureQuizFrame(){if($('qFrame').src)return;const f=document.createElement('iframe');f.id='qFrame';f.title='Electro Quiz';f.setAttribute('allow','publickey-credentials-get *; publickey-credentials-create *');f.onload=()=>{qLd=true;qDone()};f.src='quiz.html';$('vQuiz').appendChild(f)}
-let qRun=0,qT1=0,qLd=false,qTm=false;function qDone(){const L=$('qLoad');if(qLd&&qTm&&!L.hidden){L.classList.add('out');const r=qRun;setTimeout(()=>{if(r===qRun)L.hidden=true},500)}}
+let qRun=0,qT1=0,qLd=false,qTm=false,qSeen=false;function qDone(){const L=$('qLoad');if(qLd&&qTm&&!L.hidden){L.classList.add('out');const r=qRun;setTimeout(()=>{if(r===qRun)L.hidden=true},500)}}
 addEventListener('resize',()=>{if(curTab==='quiz')quizTop()});
 window.__quizPush=()=>{if(curTab==='quiz')navPush(()=>{try{const w=document.getElementById('qFrame').contentWindow;w.__quizBack&&w.__quizBack()}catch(_){}})};
 window.__goTab=n=>tab(n);
@@ -1292,6 +1317,51 @@ function showIntro(full){const el=$('intro');el.hidden=false;document.body.style
  const cta=$('cta');cta.style.display='';cta.style.animationDelay=full?'2s':'0s';
  const fill=()=>{cta.innerHTML=ctaHTML();const di=$('doInst');if(di)di.onclick=async()=>{const ev=window.__bip;if(!ev)return;ev.prompt();try{const r=await ev.userChoice;if(r&&r.outcome==='accepted'){window.__bip=null;closeIntro()}}catch(_){}};$('noInst').onclick=()=>{lss('instLater',Date.now());closeIntro()}};
  fill();if(!window.__bip&&!isIOS){const t=setTimeout(fill,2500);document.addEventListener('bipready',()=>{clearTimeout(t);fill()},{once:true})}}
+
+/* ---------- aviso de licencia (arriba de las pestañas) ---------- */
+function licBarUpdate(){
+  let l=null;try{l=JSON.parse(localStorage.getItem('electro_lic'))}catch(e){}
+  const b=$('licBar');let show=false;
+  if(l&&l.expires_at&&!window.__gating){const d=Math.ceil((new Date(l.expires_at)-Date.now())/864e5),f=new Date(l.expires_at).toLocaleDateString('es-AR');
+    if(d>0&&d<=7&&!l.auto_days){show=true;b.classList.remove('exp');$('licTx').textContent=`⏳ Tu licencia vence ${d===1?'mañana':'en '+d+' días'} (${f})`}}
+  b.hidden=!show;
+  requestAnimationFrame(()=>{document.documentElement.style.setProperty('--licH',(show?b.offsetHeight:0)+'px');if(typeof quizTop==='function')quizTop()});
+}
+window.__licUpdate=licBarUpdate;
+$('licBtn').onclick=()=>{try{const w=document.getElementById('qFrame').contentWindow;if(w.__licWA){w.__licWA();return}}catch(e){}
+  window.open('https://wa.me/5493541339376?text='+encodeURIComponent('⚡ *ELECTRO JS* · Renovación de licencia ⚡\nhttps://akkonjonas.github.io/Proyecto-el-ctrico-/\n\n👋 ¡Hola profe! Quiero renovar mi licencia para seguir estudiando. ¡Gracias! 🙌'),'_blank')};
+licBarUpdate();setInterval(licBarUpdate,60*60*1000);
+
+/* ---------- asistente en burbuja ---------- */
+let QST={q:false,nav:'home'};
+window.__quizState=st=>{QST=Object.assign(QST,st);bubSync()};
+function bubSync(){
+  const b=$('asBub');if(!b)return;
+  const ie=document.getElementById('intro'),intro=!!(ie&&!ie.hidden);
+  const ql=document.getElementById('qLoad'),loading=curTab==='quiz'&&ql&&!ql.hidden;
+  const hide=window.__gating||intro||loading||document.body.classList.contains('asist')||(curTab==='quiz'&&(QST.q||QST.nav==='ia'));
+  b.hidden=!!hide;
+}
+function asistOpen(){
+  if(curTab==='quiz'){try{document.getElementById('qFrame').contentWindow.__asistOpen(false)}catch(e){}return}
+  ensureQuizFrame();
+  const go=()=>{try{document.getElementById('qFrame').contentWindow.__asistOpen(true)}catch(e){}};
+  document.body.classList.add('asist');$('vQuiz').hidden=false;$('asBack').hidden=false;$('qLoad').hidden=true;bubSync();
+  if(qLd)go();else{const f=document.getElementById('qFrame');f.addEventListener('load',()=>setTimeout(go,50),{once:true})}
+  navPush(()=>asistClose(true));
+}
+function asistClose(fromNav){
+  if(!document.body.classList.contains('asist'))return;
+  document.body.classList.remove('asist');$('asBack').hidden=true;
+  if(curTab!=='quiz')$('vQuiz').hidden=true;
+  try{document.getElementById('qFrame').contentWindow.__asistClose()}catch(e){}
+  bubSync();
+  if(!fromNav)navBack();
+}
+window.__asistClose=()=>asistClose(false);
+$('asBub').onclick=asistOpen;$('asBack').onclick=()=>asistClose(false);
+setInterval(bubSync,1500);setTimeout(bubSync,600);
+
 /* Candado: la app se abre con la huella (cuentas de Electro Quiz en Supabase) */
 const GATE=STANDALONE&&/^https?:$/.test(location.protocol)&&!/claude/.test(location.hostname);
 window.__gating=false;

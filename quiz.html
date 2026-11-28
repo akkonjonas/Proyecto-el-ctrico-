@@ -382,6 +382,11 @@ li.k.n{border-left-color:#c58bff}li.k.n .kt{color:#c58bff}
 .licx h1{font-size:26px;margin:6px 0 10px;color:var(--bad)}
 .licx p{color:var(--mut);font-size:15px;line-height:1.5;margin:0 0 10px}.licx p b{color:var(--txt)}
 .licx .btn{margin-top:10px}
+
+.licwb{display:inline-block;margin-left:4px;border:0;border-radius:999px;padding:4px 10px;font:inherit;font-weight:700;font-size:12.5px;background:var(--acc);color:#111;cursor:pointer}
+body.asheet #nav,body.asheet #credit{display:none!important}
+body.asheet{padding-bottom:76px}
+body.asheet .chatin{bottom:0;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
 </style>
 </head>
 <body>
@@ -392,7 +397,6 @@ li.k.n{border-left-color:#c58bff}li.k.n .kt{color:#c58bff}
   <button id="n-mod" onclick="goMods()"><span>📚</span>Módulos</button>
   <button id="n-lev" onclick="goLevels()"><span>🪜</span>Niveles</button>
   <button id="n-norm" onclick="goNormas()"><span>⚖️</span>Normas</button>
-  <button id="n-ia" onclick="goAsist()"><span>💬</span>Asistente</button>
 </div></nav>
 <script>window.CFG={API:/claude/.test(location.hostname)||!/^https?:/.test(location.protocol)?"":"https://dkwtfdzwlhzjvjeahxcp.supabase.co/functions/v1/clever-processor"};/* Pegá acá la dirección de tu función de Supabase (ver LEEME). Si queda vacío, la app funciona sin cuentas. */</script>
 <script src="preguntas.js"></script>
@@ -756,6 +760,7 @@ function ranking(){
 }
 function setNav(id){
   calcFab(false);
+  try { window.parent !== window && window.parent.__quizState && window.parent.__quizState({q:false, nav:id}); } catch(_){}
   clearTimeout(readT); readSave(); CURMOD = null;
   $("#nav").style.display = id ? "block" : "none";
   document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.id === "n-"+id));
@@ -1070,6 +1075,7 @@ function screenQuestion(){
   ${keep?`<p class="qsave">💾 Tu avance se guarda solo en cada respuesta</p>`:""}`;
   window.scrollTo(0,0);
   calcFab(true, needsCalc(q));
+  try { window.parent !== window && window.parent.__quizState && window.parent.__quizState({q:true}); } catch(_){}
 }
 function answer(i){
   if(S.done) return;
@@ -1595,7 +1601,7 @@ function screenAsistente(){
   if(needLogin()) return;
   setNav("ia");
   app.innerHTML = `
-  <div class="top"><div class="brand">Asistente</div><button class="chip" onclick="CHAT=[];screenAsistente()" style="cursor:pointer">🗑 Nueva</button></div>
+  <div class="top"><div class="brand">${ASHEET?"⚡ ":""}Asistente</div><div style="display:flex;gap:6px"><button class="chip" onclick="CHAT=[];screenAsistente()" style="cursor:pointer">🗑 Nueva</button>${ASHEET?`<button class="chip" onclick="parent.__asistClose()" style="cursor:pointer" aria-label="Cerrar">✕</button>`:""}</div></div>
   <div id="chat">${CHAT.length ? CHAT.map(chatMsgHTML).join("") : `
     <div class="msg a"><div class="av">⚡</div><div class="bub"><p><b>Hola, ${esc(db.current)}.</b> Soy tu asistente del curso. Respondo <b>solo con lo que está en tus resúmenes, proyectos y normas</b>: explico, muestro fórmulas y tablas, comparo conceptos y hago cuentas con los métodos del curso.</p><p>Probá con una de estas:</p>
       <div class="refs">${SUGG.map(s=>`<button class="rc" onclick="askIA(this.dataset.q)" data-q="${esc(s)}">${esc(s)}</button>`).join("")}</div></div></div>`}</div>
@@ -1946,6 +1952,7 @@ async function licFetch(name){
     if(!r.ok) return null;
     const d = await r.json(); if(!d || !d.status || d.status==="unknown") return null;
     LIC = Object.assign({}, d, {name, t:Date.now()}); try { localStorage.setItem("electro_lic", JSON.stringify(LIC)); } catch(_){}
+    try { window.parent !== window && window.parent.__licUpdate && window.parent.__licUpdate(); } catch(_){}
     return LIC;
   }catch(e){ return null; }
 }
@@ -1966,7 +1973,8 @@ function licWarnHTML(){
   const l = licOf(db.current); if(!l || !l.expires_at) return `<div id="licw"></div>`;
   const d = Math.ceil((new Date(l.expires_at) - Date.now())/864e5);
   if(d > 7 || d <= 0) return `<div id="licw"></div>`;
-  return `<div id="licw" class="licw">⏳ Tu licencia vence ${d===1?"mañana":"en "+d+" días"} (${new Date(l.expires_at).toLocaleDateString("es-AR")}). ${l.auto_days?"Se renueva sola.":"Pedile la renovación a tu profesor."}</div>`;
+  if(window.parent !== window) return `<div id="licw"></div>`;   // dentro de Electro JS el aviso va arriba de las pestañas
+  return `<div id="licw" class="licw">⏳ Tu licencia vence ${d===1?"mañana":"en "+d+" días"} (${new Date(l.expires_at).toLocaleDateString("es-AR")}). ${l.auto_days?"Se renueva sola.":`<button class="licwb" onclick="licWA()">📲 Pedir renovación</button>`}</div>`;
 }
 function screenLicVencida(name){
   try { window.parent !== window && window.parent.__lockApp && window.parent.__lockApp(); } catch(_){}
@@ -1977,7 +1985,8 @@ function screenLicVencida(name){
     <h1>Licencia vencida</h1>
     <p>Hola <b>${esc(name||"")}</b>, tu licencia de <b>Electro JS</b> venció${l.expires_at?` el <b>${new Date(l.expires_at).toLocaleDateString("es-AR")}</b>`:""}.</p>
     <p>Pedile la renovación a tu profesor. <b>Tu progreso, tus puntos y tus premios quedan guardados.</b></p>
-    <button class="btn" id="licr" onclick="licRetry()">🔄 Ya me renovaron: volver a verificar</button>
+    <button class="btn" onclick="licWA()">📲 Pedir renovación por WhatsApp</button>
+    <button class="btn ghost" id="licr" onclick="licRetry()">🔄 Ya me renovaron: volver a verificar</button>
     <button class="btn ghost" onclick="logoutSrv()">Cerrar sesión</button>
     <div id="licm" class="note" style="min-height:20px"></div>
   </div>`;
@@ -1992,6 +2001,51 @@ async function licRetry(){
   try { window.parent !== window && window.parent.__authed && window.parent.__authed(); } catch(_){}
   if(db.current) screenHome(); else { try { await pullAndMerge(); } catch(e){} screenHome(); }
 }
+
+
+/* ---------- pedir renovación al profesor por WhatsApp ---------- */
+const PROF_WA = "5493541339376";
+function licWA(){
+  const name = db.current || (SESS && SESS.name) || "";
+  const l = licOf(name) || {}, p = db.players[name] ? fix(db.players[name]) : newPlayer();
+  const pts = total(p), d = l.expires_at ? Math.ceil((new Date(l.expires_at) - Date.now())/864e5) : null;
+  const f = l.expires_at ? new Date(l.expires_at).toLocaleDateString("es-AR",{day:"2-digit",month:"2-digit",year:"numeric"}) : "";
+  let pr = null; try { pr = projSummary(); } catch(_){}
+  const read = MOD_ITEMS.filter(m=>p.studied[m.id]).length;
+  const L = [
+    "⚡ *ELECTRO JS* · Renovación de licencia ⚡",
+    "https://akkonjonas.github.io/Proyecto-el-ctrico-/",
+    "",
+    "👋 ¡Hola profe! Soy *" + name + "*.",
+    d == null ? "🔑 Quiero renovar mi licencia." : d > 0 ? "🔑 Mi licencia vence el *" + f + "* (me queda" + (d===1?"":"n") + " *" + d + " día" + (d===1?"":"s") + "*)." : "⛔ Mi licencia *venció el " + f + "*.",
+    "🙏 Quiero renovarla para seguir estudiando.",
+    "",
+    "📊 *Mi avance*",
+    "🎖️ Rango: *" + titleFor(pts) + "* (" + pts + " pts)",
+    "🪜 Niveles aprobados: *" + doneCount(p) + "/" + LEVELS.length + "*",
+    "📚 Módulos aprobados: *" + modDone(p) + "/" + MOD_ITEMS.length + "* · 📖 leídos: *" + read + "*",
+    pr ? "📝 Proyecto eléctrico: *" + Math.max(pr.mono.length, pr.tri.length) + " pasos* completados" : null,
+    "🔥 Mejor racha: *" + (p.bestStreak||0) + "* · 📅 Días de estudio: *" + (p.days||[]).length + "*",
+    "",
+    "¡Gracias! 🙌"
+  ].filter(x => x !== null);
+  window.open("https://wa.me/" + PROF_WA + "?text=" + encodeURIComponent(L.join("\n")), "_blank");
+}
+window.__licWA = licWA;
+
+/* ---------- asistente en burbuja (lo abre Electro JS desde cualquier pestaña) ---------- */
+let ASHEET = false, ASAVED = null;
+window.__asistOpen = function(sheet){
+  ASHEET = !!sheet; ASAVED = S;
+  document.body.classList.toggle("asheet", ASHEET);
+  screenAsistente();
+};
+window.__asistClose = function(){
+  const was = ASHEET; ASHEET = false; document.body.classList.remove("asheet");
+  if(ASAVED){ S = ASAVED; ASAVED = null; if(S.done) next(); else screenQuestion(); return was; }
+  if(!(window.__quizBack && window.__quizBack())) screenHome();
+  return was;
+};
 
 /* ---------- SUBIR DE RANKING / RANGO: misma animación que los premios ---------- */
 function rankSnap(){ try{ const r = ranking(); return {pos: r.findIndex(x=>x.n===db.current)+1, n: r.length, title: titleFor(total(me()))}; }catch(_){ return null; } }
