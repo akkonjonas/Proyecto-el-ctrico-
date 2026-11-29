@@ -2193,10 +2193,11 @@ async function licGate(name){
   if(licExpired(name)){ screenLicVencida(name); return false; }
   return true;
 }
+document.addEventListener("visibilitychange", () => { if(!document.hidden) try{ licMaybe(); }catch(_){} });
 function licMaybe(){
   if(!SRV || !db.current || !SESS) return;
   const l = licOf(db.current);
-  if(SRV && (!l || Date.now() - (l.t||0) > 10*60*1000)) licGate(db.current).then(ok => { if(ok && document.querySelector("#app .hello") && !S) { const b = document.getElementById("licw"); if(b) b.outerHTML = licWarnHTML(); } });
+  if(SRV && (!l || Date.now() - (l.t||0) > 60*1000)) licGate(db.current).then(ok => { if(ok && document.querySelector("#app .hello") && !S) { const b = document.getElementById("licw"); if(b) b.outerHTML = licWarnHTML(); } });
   else if(licExpired(db.current)) screenLicVencida(db.current);
 }
 function licWarnHTML(){

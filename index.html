@@ -509,7 +509,7 @@ html{scroll-padding-top:72px}
   <path class="ib" d="M97,30 L76,65 L89,65 L82,93 L106,55 L93,55 Z"/></svg>
  <div class="it"><h1>Electro <span style="color:#ffd23f">JS</span></h1><p>Proyecto eléctrico · Quiz · Categoría III · ERSeP Córdoba</p></div>
  <div class="cta" id="cta"></div>
- <p class="icp"><span class="ecp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span class="ecpt">© Desarrollado por Jonás Silva</span></span><span class="aver">Versión 5.9</span></p>
+ <p class="icp"><span class="ecp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span class="ecpt">© Desarrollado por Jonás Silva</span></span><span class="aver">Versión 6.0</span></p>
 </div>
 <div class="ov" id="ov" hidden role="status" aria-live="polite"><div class="ovb">
  <svg viewBox="0 0 180 120" aria-hidden="true"><circle class="glow" cx="90" cy="60" r="34"/>
@@ -519,8 +519,8 @@ html{scroll-padding-top:72px}
  <b id="ovT">Preparando el PDF…</b><span id="ovS">Calculando el proyecto</span>
 </div></div>
 
-<section id="vQuiz" hidden><div class="qload" id="qLoad"><div class="qlogo"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.2" class="qring"/><path d="M13.4 4.6 7.9 13h3.8l-1.3 6.4 5.6-8.6h-3.8z"/></svg></div><b class="qname">Electro <i>Quiz</i></b><span class="qtxt">Cargando quiz…</span><div class="qbar"><i></i></div><span class="ecp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span class="ecpt">© Desarrollado por Jonás Silva</span></span><span class="aver">Versión 5.9</span></div></section>
-<footer class="band"><span class="ecp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span class="ecpt">© Desarrollado por Jonás Silva</span></span><span class="aver">Versión 5.9</span></footer>
+<section id="vQuiz" hidden><div class="qload" id="qLoad"><div class="qlogo"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.2" class="qring"/><path d="M13.4 4.6 7.9 13h3.8l-1.3 6.4 5.6-8.6h-3.8z"/></svg></div><b class="qname">Electro <i>Quiz</i></b><span class="qtxt">Cargando quiz…</span><div class="qbar"><i></i></div><span class="ecp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span class="ecpt">© Desarrollado por Jonás Silva</span></span><span class="aver">Versión 6.0</span></div></section>
+<footer class="band"><span class="ecp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span class="ecpt">© Desarrollado por Jonás Silva</span></span><span class="aver">Versión 6.0</span></footer>
 
 <script>
 {
@@ -1360,7 +1360,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sheet').hidden)
 $('shGo').addEventListener('click',()=>{const k=shKey;NAV.pop();closeSheet(true);const prev=curTab;tabY[prev]=shY;curTab='mat';tabRaw('mat');NAV.push(()=>{curTab=prev;tabRaw(prev);const y=tabY[prev]||0;jump(y);requestAnimationFrame(()=>jump(y))});setTimeout(()=>{const t=$('mt-'+k);if(t)t.scrollIntoView()},60)});
 document.addEventListener('click',e=>{const b=e.target.closest('.tlink');if(b){e.preventDefault();openSheet(b.dataset.ref)}});$('tCli').addEventListener('click',()=>tab('cli'));$('tQuiz').addEventListener('click',()=>tab('quiz'));
 function quizTop(){const b=document.querySelector('.tabs');document.documentElement.style.setProperty('--qtop',Math.max(0,Math.round(b.getBoundingClientRect().bottom))+'px')}
-function quizShow(on){$('vQuiz').hidden=!on;$('tQuiz').setAttribute('aria-selected',on);document.body.classList.toggle('inquiz',on);bubSync();if(!on)return;document.querySelector('.tabs').classList.remove('hid');quizTop();setTimeout(quizTop,300);
+function quizShow(on){$('vQuiz').hidden=!on&&!window.__gating;$('tQuiz').setAttribute('aria-selected',on);document.body.classList.toggle('inquiz',on);bubSync();if(!on)return;document.querySelector('.tabs').classList.remove('hid');quizTop();setTimeout(quizTop,300);
  if(qSeen){$('qLoad').hidden=true;ensureQuizFrame();return}qSeen=true;
  const L=$('qLoad'),run=++qRun;qTm=false;clearTimeout(qT1);L.hidden=false;L.classList.remove('out','run');void L.offsetWidth;L.classList.add('run');qT1=setTimeout(()=>{if(run!==qRun)return;qTm=true;qDone()},7000);ensureQuizFrame()}
 function ensureQuizFrame(){if($('qFrame').src)return;const f=document.createElement('iframe');f.id='qFrame';f.title='Electro Quiz';f.setAttribute('allow','publickey-credentials-get *; publickey-credentials-create *');f.onload=()=>{qLd=true;qDone()};f.src='quiz.html';$('vQuiz').appendChild(f)}
