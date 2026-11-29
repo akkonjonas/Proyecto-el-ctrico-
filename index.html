@@ -509,7 +509,7 @@ html{scroll-padding-top:72px}
   <path class="ib" d="M97,30 L76,65 L89,65 L82,93 L106,55 L93,55 Z"/></svg>
  <div class="it"><h1>Electro <span style="color:#ffd23f">JS</span></h1><p>Proyecto eléctrico · Quiz · Categoría III · ERSeP Córdoba</p></div>
  <div class="cta" id="cta"></div>
- <p class="icp"><span class="ecp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span class="ecpt">© Desarrollado por Jonás Silva</span></span><span class="aver">Versión 6.0</span></p>
+ <p class="icp"><span class="ecp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span class="ecpt">© Desarrollado por Jonás Silva</span></span><span class="aver">Versión 6.1</span></p>
 </div>
 <div class="ov" id="ov" hidden role="status" aria-live="polite"><div class="ovb">
  <svg viewBox="0 0 180 120" aria-hidden="true"><circle class="glow" cx="90" cy="60" r="34"/>
@@ -519,8 +519,8 @@ html{scroll-padding-top:72px}
  <b id="ovT">Preparando el PDF…</b><span id="ovS">Calculando el proyecto</span>
 </div></div>
 
-<section id="vQuiz" hidden><div class="qload" id="qLoad"><div class="qlogo"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.2" class="qring"/><path d="M13.4 4.6 7.9 13h3.8l-1.3 6.4 5.6-8.6h-3.8z"/></svg></div><b class="qname">Electro <i>Quiz</i></b><span class="qtxt">Cargando quiz…</span><div class="qbar"><i></i></div><span class="ecp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span class="ecpt">© Desarrollado por Jonás Silva</span></span><span class="aver">Versión 6.0</span></div></section>
-<footer class="band"><span class="ecp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span class="ecpt">© Desarrollado por Jonás Silva</span></span><span class="aver">Versión 6.0</span></footer>
+<section id="vQuiz" hidden><div class="qload" id="qLoad"><div class="qlogo"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.2" class="qring"/><path d="M13.4 4.6 7.9 13h3.8l-1.3 6.4 5.6-8.6h-3.8z"/></svg></div><b class="qname">Electro <i>Quiz</i></b><span class="qtxt">Cargando quiz…</span><div class="qbar"><i></i></div><span class="ecp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span class="ecpt">© Desarrollado por Jonás Silva</span></span><span class="aver">Versión 6.1</span></div></section>
+<footer class="band"><span class="ecp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span class="ecpt">© Desarrollado por Jonás Silva</span></span><span class="aver">Versión 6.1</span></footer>
 
 <script>
 {
@@ -1415,7 +1415,7 @@ function showIntro(full){const el=$('intro');el.hidden=false;document.body.style
 
 
 /* ---------- PIN para Proyecto y Clientes (uso privado del dueño) ---------- */
-const PIN_H='b1ab1e892617f210425f658cf1d361b5489028c8771b56d845fe1c62c1fbc8b0',PIN_TABS=['proy','cli'];
+const PIN_H='b1ab1e892617f210425f658cf1d361b5489028c8771b56d845fe1c62c1fbc8b0',PIN_TABS=[];
 let pinBuf='',pinOk=false;try{pinOk=sessionStorage.getItem('ejs_pin_ok')==='1'}catch(e){}
 async function pinHash(t){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return t==='2022'?PIN_H:''}}
 function pinTop(){const b=document.querySelector('.tabs');if(b)document.documentElement.style.setProperty('--ptop',Math.max(0,Math.round(b.getBoundingClientRect().bottom))+'px')}
