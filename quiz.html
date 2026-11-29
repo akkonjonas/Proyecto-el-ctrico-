@@ -386,7 +386,42 @@ li.k.n{border-left-color:#c58bff}li.k.n .kt{color:#c58bff}
 .licwb{display:inline-block;margin-left:4px;border:0;border-radius:999px;padding:4px 10px;font:inherit;font-weight:700;font-size:12.5px;background:var(--acc);color:#111;cursor:pointer}
 body.asheet #nav,body.asheet #credit{display:none!important}
 body.asheet{padding-bottom:76px}
+body.asheet .top{position:sticky;top:0;z-index:5;background:var(--bg);margin:0 -16px;padding:10px 16px;box-shadow:0 1px 0 var(--line)}
 body.asheet .chatin{bottom:0;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+
+.vsub{font-size:11px;font-weight:600;color:var(--mut);margin-left:6px;text-transform:uppercase;letter-spacing:.06em}
+.nsearch{position:relative;margin-bottom:8px}.nsearch .in{margin:0;padding-right:40px}
+.nclr{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:var(--card2);color:var(--mut);width:28px;height:28px;border-radius:50%;cursor:pointer}
+.nchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 12px;padding:2px 16px}.nchips::-webkit-scrollbar{display:none}
+.nchips button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--txt);border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:.15s}
+.nchips button.on{background:var(--acc);border-color:var(--acc);color:#111}
+.ngrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.ncatb{position:relative;text-align:left;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--nc,var(--acc));border-radius:14px;padding:12px 11px;cursor:pointer;animation:tribIn .4s ease both;transition:transform .12s}
+.ncatb:active{transform:scale(.97)}
+.ncatb .ni{font-size:24px;display:block}.ncatb b{display:block;font-size:14.5px;margin:4px 0 2px;line-height:1.2}.ncatb small{display:block;font-size:11.5px;color:var(--mut);line-height:1.3}
+.ncatb em{position:absolute;top:10px;right:10px;font-style:normal;font-size:11px;font-weight:700;background:var(--card2);color:var(--mut);padding:2px 8px;border-radius:999px}
+.c-ley{--nc:#e8743b}.c-ersep{--nc:#3d8bfd}.c-aea{--nc:#f5b301}.c-irami{--nc:#2fbf71}.c-iramp{--nc:#14b8a6}.c-iec{--nc:#a78bfa}.c-cat3{--nc:#ff5d5d}.c-res{--nc:#8a93a3}
+.npop{display:flex;flex-wrap:wrap;gap:6px}
+.npop button{border:1px dashed var(--acc);background:color-mix(in srgb,var(--acc) 7%,transparent);color:var(--txt);border-radius:999px;padding:6px 11px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.nhead{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--nc);border-radius:14px;padding:12px;margin-bottom:10px;animation:tribIn .35s ease both}
+.nhead span{font-size:30px}.nhead b{display:block;font-size:17px}.nhead small{color:var(--mut);font-size:12.5px}
+.nsub{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.nsub button{border:1px solid var(--line);background:var(--card);color:var(--txt);border-radius:999px;padding:6px 10px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.nsub button i{font-style:normal;color:var(--mut);font-size:11px;margin-left:2px}.nsub button.on{border-color:var(--nc,#14b8a6);background:color-mix(in srgb,#14b8a6 14%,var(--card))}
+.ncard{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--nc);border-radius:14px;margin-bottom:8px;animation:tribIn .35s ease both;overflow:hidden}
+.ncard summary{list-style:none;display:flex;align-items:center;gap:10px;padding:11px 12px;cursor:pointer}
+.ncard summary::-webkit-details-marker{display:none}
+.nci{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--nc) 15%,transparent);font-size:17px;flex:none}
+.nct{flex:1;min-width:0}.nct b{display:block;font-size:14.5px;line-height:1.25}.nct small{display:block;color:var(--mut);font-size:12.5px;line-height:1.3;margin-top:1px}
+.nca{color:var(--nc);font-size:22px;transition:transform .25s}.ncard[open] .nca{transform:rotate(90deg)}
+.ncb{padding:0 12px 12px 56px;animation:tribIn .25s ease}.ncb h5{margin:8px 0 3px;font-size:12.5px;color:var(--nc)}.ncb p{margin:0;font-size:14px;line-height:1.5}
+.ncat{display:inline-block;margin-top:8px;font-size:11.5px;color:var(--mut);background:var(--card2);border-radius:999px;padding:2px 9px}
+.ncard mark,.nct mark{background:color-mix(in srgb,var(--acc) 40%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+.ncard.flash{animation:nflash 1.2s ease}@keyframes nflash{30%{box-shadow:0 0 0 3px var(--acc),0 0 18px rgba(245,179,1,.5)}}
+.nres{font-size:12.5px;color:var(--mut);margin:0 2px 8px}
+.nempty{text-align:center;color:var(--mut);padding:22px 10px;font-size:14px;line-height:1.5}.nempty span{display:block;font-size:30px}
+@media(max-width:340px){.ngrid{grid-template-columns:1fr}}
+.nintro{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin-bottom:12px;font-size:13.5px}.nintro summary{cursor:pointer;font-weight:600;color:var(--mut)}.nintro p{margin:8px 0 2px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -827,7 +862,7 @@ function screenHome(){
   ${nw ? hubCard("🛠️","Repasar errores",`${nw} pregunta${nw===1?"":"s"} para reforzar`,"startSession('rev',0)",true) : ""}
   ${hubCard("🏆","Examen final",fin?`Mejor: ${fin.pct}% · ${fin.score} pts`:FINAL.desc,"startSession('final',0)")}
   <div class="sec">Para consultar</div>
-  ${hubCard("💬","Asistente del curso","Preguntá y te responde con tus resúmenes","goAsist()",true)}
+  ${hubCard("💬","Volti · asistente del curso","Preguntale y te responde con tus resúmenes","goAsist()",true)}
   ${hubCard("⚖️","Normas y leyes AEA · IRAM · ERSeP","Lo que debe saber un Categoría III","goNormas()")}
   <p class="note">${ALL.length+Object.values(MODQ).reduce((a,x)=>a+x.length,0)} preguntas · tu progreso se guarda en este teléfono.</p>`;
   window.scrollTo(0,0);
@@ -1345,37 +1380,118 @@ function guiaZoom(d){
 
 /* ---------- NORMAS: AEA · IRAM · ERSeP ---------- */
 const ND = (typeof NORMAS !== "undefined" && NORMAS) ? NORMAS : null;
-let NQ = "";
-function normaItem(it){
-  const hay = (it.n+" "+it.t+" "+it.q+" "+it.c).toLowerCase();
-  if(NQ && !hay.includes(NQ)) return "";
-  return `<details class="pstep nrm" ${NQ?"open":""}><summary><span class="pn" style="border-radius:8px;width:auto;min-width:28px;padding:0 6px">§</span><span>${esc(it.n)}<small style="display:block;font-weight:400;color:var(--mut)">${esc(it.t)}</small></span></summary>
-    <div class="pb"><h5>Qué dice</h5><p>${esc(it.q)}</p><h5>Cómo se cumple</h5><p>${esc(it.c)}</p>
+let NQ = "", NCAT = "";
+const NCATS = [
+  {k:"ley",  i:"⚖️", n:"Leyes y resoluciones", d:"Ley 10.281, sello «S», QR, seguridad e higiene"},
+  {k:"ersep",i:"🏛️", n:"ERSeP y distribuidoras", d:"APTO, registro, categorías, EPEC y cooperativas"},
+  {k:"aea",  i:"📘", n:"AEA · Instalación", d:"90364, 770, circuitos, tableros, protecciones"},
+  {k:"irami",i:"📐", n:"IRAM · Instalación", d:"Puesta a tierra, grados IP, simbología"},
+  {k:"iramp",i:"🏷️", n:"IRAM · Productos", d:"Cables, caños, tomas, jabalinas, protecciones"},
+  {k:"iec",  i:"🌐", n:"IEC y otras", d:"ITM, diferenciales, fusibles, AFDD, conectores"},
+  {k:"cat3", i:"👷", n:"El Categoría III", d:"Qué puede, qué no y sus obligaciones"},
+  {k:"res",  i:"📋", n:"Resumen y control", d:"Tabla rápida, checklist y dudas"}];
+const NSUB = [["cab","🔌 Cables",/IRAM (247|274|63001|2178|62266|2268)/],["can","🟠 Caños",/IRAM (2477|62386)|U 500/],["pat","🌍 Puesta a tierra",/IRAM (2309|209)\b/],["pro","🛡️ Tomas y protecciones",/./]];
+let NSUBK = "";
+function normaCat(gi, it){
+  if(gi===0) return "ley"; if(gi===1) return "ersep"; if(gi===2) return "aea"; if(gi===4) return "iec";
+  return /IRAM (2281|2010|2444)|IRAM 209 \(en/.test(it.n) ? "irami" : "iramp";
+}
+function normaSub(it){ for(const [k,,re] of NSUB) if(re.test(it.n)) return k; return "pro"; }
+let NALL = null;
+function normasAll(){
+  if(NALL) return NALL;
+  NALL = [];
+  ND.grupos.forEach((g,gi) => g.items.forEach(it => NALL.push(Object.assign({}, it, {cat:normaCat(gi,it), _n:norm(undot(it.n)), _t:norm(undot(it.t)), _b:norm(undot(it.q+" "+it.c))}))));
+  NALL.forEach(x => { if(x.cat==="iramp") x.sub = normaSub(x); });
+  return NALL;
+}
+const NSYN = {toma:"tomacorriente",tomas:"tomacorriente",enchufe:"tomacorriente",cano:"cano",canos:"cano",jabalina:"jabalina",tierra:"tierra",pat:"tierra",diferencial:"diferencial",disyuntor:"diferencial",id:"diferencial",termica:"termomagnetico",termomagnetica:"termomagnetico",itm:"termomagnetico",pia:"termomagnetico",llave:"termomagnetico",cable:"cable",cables:"cable",certificado:"apto",apto:"apto",vivienda:"vivienda",casa:"vivienda",sello:"sello",qr:"qr",fusible:"fusible",tablero:"tablero",auto:"vehiculo",vehiculo:"vehiculo",electrico:"",multa:"sancion",multas:"sancion"};
+const undot = t => String(t).replace(/(\d)\.(\d)/g,"$1$2");
+function normaScore(x, q){
+  const qn = norm(undot(q)); if(!qn) return 0;
+  const words = qn.split(" ").filter(Boolean);
+  let sc = 0;
+  if(x._n.includes(qn)) sc += 60;
+  if(x._t.includes(qn)) sc += 25;
+  for(const w0 of words){
+    const w = NSYN[w0] !== undefined ? (NSYN[w0] || w0) : w0, st = w.length>4 ? w.slice(0, w.length-1) : w;
+    let hit = 0;
+    if(x._n.split(" ").some(t => t===w || t.startsWith(st))) hit = 18;
+    else if(x._t.includes(st)) hit = 9;
+    else if(x._b.includes(st)) hit = 3;
+    else if(/^\d+$/.test(w) && (x._n+" "+x._t+" "+x._b).replace(/\D+/g," ").split(" ").includes(w)) hit = 12;
+    if(!hit) return 0;
+    sc += hit;
+  }
+  return sc;
+}
+function hl(t){
+  if(!NQ) return esc(t);
+  const ws = norm(NQ).split(" ").filter(w=>w.length>1);
+  let out = esc(t);
+  ws.forEach(w => { const re = new RegExp("(" + w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&") + ")", "ig"); out = out.replace(re, "<mark>$1</mark>"); });
+  return out;
+}
+function normaItem(it, open){
+  const cat = NCATS.find(c=>c.k===it.cat) || {};
+  const code = it.n.replace(/\s*\(.*?\)\s*/g," ").replace(/\s+–.*$/,"").trim();
+  return `<details class="ncard c-${it.cat}" ${open?"open":""}><summary>
+      <span class="nci">${cat.i||"§"}</span>
+      <span class="nct"><b>${hl(it.n)}</b><small>${hl(it.t)}</small></span><span class="nca">›</span></summary>
+    <div class="ncb"><h5>📖 Qué dice</h5><p>${hl(it.q)}</p><h5>✅ Cómo se cumple</h5><p>${hl(it.c)}</p>
+    ${NQ||NCAT==="" ? `<span class="ncat">${cat.i} ${cat.n}</span>` : ""}
     <div class="refs">${refChips(it.m)}</div></div></details>`;
 }
-function setNQ(v){ NQ = v.trim().toLowerCase(); const pos = document.activeElement && document.activeElement.selectionStart; screenNormas(true); const i=$("#nq"); if(i){ i.focus(); try{ i.setSelectionRange(pos,pos); }catch(e){} } }
-function screenNormas(keep){
+function setNQ(v){ NQ = v.trim(); const pos = document.activeElement && document.activeElement.selectionStart; screenNormas(NCAT, true); const i=$("#nq"); if(i){ i.focus(); try{ i.setSelectionRange(pos,pos); }catch(e){} } }
+function normaGo(k){ NQ = ""; NSUBK = ""; screenNormas(k); }
+const NPOP = ["AEA 90364-7-770","Certificado de Instalación Eléctrica Apta (APTO)","Ley 10.281 (Córdoba)","IRAM 2071","IRAM 247-3","IRAM 2309","Res. 836/2019 (Nación) – Sello «S»","IEC 60898","IEC 61008 / IEC 61009","Caída de tensión máxima"];
+function normaPop(n){ const it = normasAll().find(x=>x.n===n); if(!it) return; NQ = ""; screenNormas(it.cat); setTimeout(()=>{ const d=[...document.querySelectorAll(".ncard")].find(e=>e.querySelector("b").textContent===n); if(d){ d.open = true; d.scrollIntoView({behavior:"smooth",block:"center"}); d.classList.add("flash"); } }, 60); }
+function screenNormas(cat, keep){
   if(needLogin()) return;
   setNav("norm");
   if(!ND){ app.innerHTML = '<div class="top"><div class="brand">Normas</div></div><div class="theory">Actualizá preguntas.js para ver esta sección.</div>'; return; }
-  const c = ND.cat3;
+  if(typeof cat === "string") NCAT = cat; else if(cat === true){ keep = true; } else NCAT = "";
+  const all = normasAll(), c = ND.cat3;
   const li = a => `<ul class="selfq">${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
-  const groups = ND.grupos.map(g=>{ const h = g.items.map(normaItem).join(""); return h ? `<div class="sec">${esc(g.grupo)}</div>${h}` : ""; }).join("");
+  const chips = `<div class="nchips">${[{k:"",i:"🏠",n:"Inicio"}].concat(NCATS).map(x=>`<button class="${NCAT===x.k&&!NQ?"on":""}" onclick="normaGo('${x.k}')">${x.i} ${x.k?x.n.replace(/ y .*$/,"").replace("IRAM · ","IRAM ").replace("AEA · Instalación","AEA"):x.n}</button>`).join("")}</div>`;
+  const search = `<div class="nsearch"><input id="nq" class="in" placeholder="🔎 Buscá: 2071, tomacorriente, APTO, jabalina…" value="${esc(NQ)}" oninput="setNQ(this.value)" autocomplete="off">${NQ?`<button class="nclr" onclick="setNQ('');document.getElementById('nq').focus()">✕</button>`:""}</div>`;
+  let body = "";
+  if(NQ){
+    const res = all.map(x=>({x, s:normaScore(x, NQ)})).filter(r=>r.s>0).sort((a,b)=>b.s-a.s);
+    body = `<p class="nres">${res.length ? `${res.length} resultado${res.length===1?"":"s"} para «${esc(NQ)}»` : ""}</p>` +
+      (res.length ? res.map((r,i)=>normaItem(r.x, i<2 && res.length<=4)).join("") :
+       `<div class="nempty"><span>🔍</span>No encontré «${esc(NQ)}».<br>Probá con el número (ej: <b>2071</b>), con una palabra (ej: <b>cable</b>) o preguntale a <b>Volti</b>.</div>`);
+  } else if(!NCAT){
+    body = `<details class="nintro"><summary>ℹ️ ¿Qué hay en esta sección?</summary><p>${esc(ND.intro)}</p></details>
+      <div class="ngrid">${NCATS.map((x,i)=>{ const n = x.k==="cat3" ? (c.puede.length+c.no_puede.length+c.obligaciones.length) : x.k==="res" ? ND.tabla_resumen.rows.length : all.filter(y=>y.cat===x.k).length;
+        return `<button class="ncatb c-${x.k}" style="animation-delay:${i*40}ms" onclick="normaGo('${x.k}')"><span class="ni">${x.i}</span><b>${x.n}</b><small>${x.d}</small><em>${n}</em></button>`; }).join("")}</div>
+      <div class="sec">⭐ Las más consultadas</div>
+      <div class="npop">${NPOP.map(n=>`<button onclick="normaPop('${n.replace(/'/g,"\\'")}')">${esc(n.replace(/\s*\(.*?\)/g,"").replace(/ – .*/,"").replace("Certificado de Instalación Eléctrica Apta","Certificado APTO"))}</button>`).join("")}</div>`;
+  } else if(NCAT==="cat3"){
+    body = `<div class="sec">✅ Un Categoría III puede</div>${li(c.puede).replace(/❓/g,"")}
+      <div class="sec">⛔ Un Categoría III NO puede</div>${li(c.no_puede)}
+      <div class="sec">📌 Obligaciones del Categoría III</div>${li(c.obligaciones)}`;
+  } else if(NCAT==="res"){
+    body = `<div class="sec">📋 Resumen rápido</div>${tableHTML({t:"Norma · para qué · dónde", cols:ND.tabla_resumen.cols, rows:ND.tabla_resumen.rows})}
+      <div class="sec">☑️ Lista de control del instalador</div><ul class="chk">${ND.checklist.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+      <div class="sec">⚠️ Ojo: dudas y contradicciones</div><ul class="selfq err2">${ND.ojo.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+  } else {
+    const C = NCATS.find(x=>x.k===NCAT);
+    let list = all.filter(x=>x.cat===NCAT);
+    let subs = "";
+    if(NCAT==="iramp"){
+      subs = `<div class="nsub">${[["","Todas"]].concat(NSUB.map(([k,l])=>[k,l])).map(([k,l])=>`<button class="${NSUBK===k?"on":""}" onclick="NSUBK='${k}';screenNormas('iramp')">${l} <i>${k?list.filter(x=>x.sub===k).length:list.length}</i></button>`).join("")}</div>`;
+      if(NSUBK) list = list.filter(x=>x.sub===NSUBK);
+    }
+    body = `<div class="nhead c-${NCAT}"><span>${C.i}</span><div><b>${C.n}</b><small>${C.d} · ${list.length} norma${list.length===1?"":"s"}</small></div></div>${subs}` + list.map(x=>normaItem(x,false)).join("");
+  }
   app.innerHTML = `
   <div class="top"><div class="brand">Normas y leyes</div></div>
-  <div class="theory">${esc(ND.intro)}</div>
-  <input id="nq" class="in" placeholder="Buscar norma (ej: 2071, 90364, APTO)" value="${esc(NQ)}" oninput="setNQ(this.value)" autocomplete="off">
-  ${NQ ? "" : `
-  <div class="sec">Un Categoría III puede</div>${li(c.puede).replace(/❓/g,"")}
-  <div class="sec">Un Categoría III NO puede</div>${li(c.no_puede)}
-  <div class="sec">Obligaciones del Categoría III</div>${li(c.obligaciones)}`}
-  ${groups || '<p class="note">Sin resultados.</p>'}
-  ${NQ ? "" : `
-  <div class="sec">Resumen rápido</div>${tableHTML({t:"Norma · para qué · dónde", cols:ND.tabla_resumen.cols, rows:ND.tabla_resumen.rows})}
-  <div class="sec">Lista de control del instalador</div><ul class="chk">${ND.checklist.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
-  <div class="sec">Ojo: dudas y contradicciones</div><ul class="selfq err2">${ND.ojo.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
-  <p class="note">Basado en el material del curso. Confirmá siempre con la reglamentación vigente del ERSeP, la AEA y tu distribuidora.</p>`}`;
+  ${search}${chips}
+  <div class="nbody">${body}</div>
+  <p class="note">Basado en el material del curso. Confirmá siempre con la reglamentación vigente del ERSeP, la AEA y tu distribuidora.</p>`;
   if(!keep) window.scrollTo(0,0);
+  const ch = document.querySelector(".nchips .on"); if(ch && !keep) ch.scrollIntoView({inline:"center", block:"nearest"});
 }
 
 /* ---------- ASISTENTE: responde con tus resúmenes, proyectos y normas ---------- */
@@ -1491,11 +1607,11 @@ function itemsOf(d){
   return [];
 }
 function srcChip(d){
-  if(d.type==="tabla" && d.src==="normas") return `<button class="rc" onclick="NQ='';screenNormas()">⚖️ Normas · resumen rápido</button>`;
+  if(d.type==="tabla" && d.src==="normas") return `<button class="rc" onclick="NQ='';screenNormas('res')">⚖️ Normas · resumen rápido</button>`;
   if(d.type==="tabla" && d.proj) return `<button class="rc" onclick="PTAB='${d.proj==="tri"?"tri":"mono"}';PSUB='${d.proj==="mono2"?"mono2":"mono1"}';screenProyecto()">📋 ${esc(d.plabel)} · tablas</button>`;
   if(d.type==="item"||d.type==="form"||d.type==="tabla"){ const m = MODN(d.mod); return `<button class="rc" onclick="screenModule('${d.mod}','resumen')">${m.icon} Mód. ${m.n} · ${esc(m.name)}</button>`; }
   if(d.type==="paso") return `<button class="rc" onclick="PTAB='${d.proj==="tri"?"tri":"mono"}';PSUB='${d.proj==="mono2"?"mono2":"mono1"}';screenProyecto()">📋 ${esc(d.plabel)} · paso ${esc(d.n)}</button>`;
-  if(d.type==="cat") return `<button class="rc" onclick="NQ='';screenNormas()">⚖️ ${esc(d.sec)} (Normas)</button>`;
+  if(d.type==="cat") return `<button class="rc" onclick="NQ='';screenNormas('cat3')">⚖️ ${esc(d.sec)} (Normas)</button>`;
   return `<button class="rc" onclick="NQ='${esc(norm(d.it.n).slice(0,30))}';screenNormas()">⚖️ ${esc(d.it.n)}</button>`;
 }
 function compareParts(q){
@@ -1601,9 +1717,9 @@ function screenAsistente(){
   if(needLogin()) return;
   setNav("ia");
   app.innerHTML = `
-  <div class="top"><div class="brand">${ASHEET?"⚡ ":""}Asistente</div><div style="display:flex;gap:6px"><button class="chip" onclick="CHAT=[];screenAsistente()" style="cursor:pointer">🗑 Nueva</button>${ASHEET?`<button class="chip" onclick="parent.__asistClose()" style="cursor:pointer" aria-label="Cerrar">✕</button>`:""}</div></div>
+  <div class="top"><div class="brand">⚡ Vol<span style="color:var(--acc)">ti</span><small class="vsub">asistente</small></div><div style="display:flex;gap:6px"><button class="chip" onclick="CHAT=[];screenAsistente()" style="cursor:pointer">🗑 Nueva</button>${ASHEET?`<button class="chip" onclick="parent.__asistClose()" style="cursor:pointer" aria-label="Cerrar">✕</button>`:""}</div></div>
   <div id="chat">${CHAT.length ? CHAT.map(chatMsgHTML).join("") : `
-    <div class="msg a"><div class="av">⚡</div><div class="bub"><p><b>Hola, ${esc(db.current)}.</b> Soy tu asistente del curso. Respondo <b>solo con lo que está en tus resúmenes, proyectos y normas</b>: explico, muestro fórmulas y tablas, comparo conceptos y hago cuentas con los métodos del curso.</p><p>Probá con una de estas:</p>
+    <div class="msg a"><div class="av">⚡</div><div class="bub"><p><b>Hola, ${esc(db.current)}.</b> Soy <b>Volti</b>, tu asistente del curso. Respondo <b>solo con lo que está en tus resúmenes, proyectos y normas</b>: explico, muestro fórmulas y tablas, comparo conceptos y hago cuentas con los métodos del curso.</p><p>Probá con una de estas:</p>
       <div class="refs">${SUGG.map(s=>`<button class="rc" onclick="askIA(this.dataset.q)" data-q="${esc(s)}">${esc(s)}</button>`).join("")}</div></div></div>`}</div>
   <div class="chatin"><input id="qi" class="in" placeholder="Preguntá sobre el curso…" autocomplete="off" enterkeyhint="send"><button class="btn" id="qs" onclick="askIA()">➤</button></div>`;
   $("#qi").addEventListener("keydown", e => { if(e.key==="Enter") askIA(); });
