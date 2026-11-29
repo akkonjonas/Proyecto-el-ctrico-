@@ -1558,6 +1558,7 @@ function asistClose(fromNav){
   bubSync();
   if(!fromNav)panelNavRelease();
 }
+window.__voltiSaved=()=>{try{document.getElementById('qFrame').contentWindow.__reloadDB()}catch(e){}};
 window.__openVolti=()=>{if(!document.body.classList.contains('asist'))asistOpen()};
 window.__asistClose=()=>asistClose(false);
 window.__asistFull=on=>{

@@ -431,6 +431,16 @@ body.asheet .chatin{bottom:0;padding-bottom:calc(8px + env(safe-area-inset-botto
 .vstick{position:sticky;top:0;z-index:6;background:var(--bg);margin:0 -16px 8px;padding:0 16px 8px;box-shadow:0 1px 0 var(--line)}
 .vstick .top{position:static!important;margin:0!important;padding:10px 0 6px!important;box-shadow:none!important}
 .vstick .vback{margin:0;border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--card))}
+
+.readbox{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:14px;padding:12px;margin:14px 0 8px}
+.readbox.done{border-left-color:var(--ok)}
+.readbox.pop{animation:rbPop .6s cubic-bezier(.2,1.5,.4,1)}@keyframes rbPop{30%{transform:scale(1.03);box-shadow:0 0 0 2px #ffd23f,0 0 22px rgba(255,210,63,.45)}}
+.rbi{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.rbn{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:18px;background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--acc);flex:none}
+.readbox.done .rbn{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.rbi b{display:block;font-size:14.5px}.rbi small{color:var(--mut);font-size:12.5px}
+.readbox .btn{margin:0;width:100%}
+.rbc{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok);font-size:11px}
 </style>
 </head>
 <body>
@@ -542,6 +552,11 @@ const BADGES = [
   {id:"readall", e:"🧑‍🎓", n:"Resúmenes al día", d:"Marcá todos los módulos como estudiados", g:"Estudio", t:3},
   {id:"fixer",   e:"🛠️", n:"Cazador de errores", d:"Corregí 10 errores en el repaso", g:"Estudio", t:1},
   {id:"fixer25", e:"🔧", n:"Corrector experto",  d:"Corregí 25 errores en el repaso", g:"Estudio", t:2},
+  {id:"reread3", e:"🔁", n:"Repaso constante",   d:"Leé un mismo módulo en 3 días distintos", g:"Estudio", t:1},
+  {id:"readdays7",e:"📆", n:"Lector constante",   d:"Leé resúmenes en 7 días distintos", g:"Estudio", t:2},
+  {id:"reads20", e:"📚", n:"Maratón de lectura",  d:"Sumá 20 lecturas de resúmenes", g:"Estudio", t:2},
+  {id:"reread5", e:"🔂", n:"Repaso profundo",    d:"Leé un mismo módulo en 5 días distintos", g:"Estudio", t:2},
+  {id:"rereadall",e:"🧠", n:"Memoria de acero",   d:"Leé 5 módulos al menos 3 veces cada uno", g:"Estudio", t:3},
   {id:"stars30", e:"🌠", n:"Cielo estrellado",   d:"Juntá 30 estrellas", g:"Especiales", t:2},
   {id:"stars60", e:"🌌", n:"Constelación",       d:"Juntá 60 estrellas", g:"Especiales", t:3},
   {id:"final",   e:"🏆", n:"Electricista del curso", d:"Aprobá el examen final", g:"Especiales", t:3},
@@ -558,7 +573,10 @@ function badgeProg(id, p){
     pts500:[pts,500], pts1000:[pts,1000], pts1500:[pts,1500], pts3000:[pts,3000], pts5000:[pts,5000],
     lv3:[dn,3], lv7:[dn,8], all:[dn,LEVELS.length], perfect:[perf,1], perfect3:[perf,3], calc:[calcN,4],
     mod1:[MP,1], mod10:[MP,10], modall:[MP,MOD_ITEMS.length], modperf:[MPF,1], modperf5:[MPF,5],
-    read5:[rd,5], readall:[rd,MOD_ITEMS.length], fixer:[p.fixed,10], fixer25:[p.fixed,25],
+    read5:[rd,5], readall:[rd,MOD_ITEMS.length],
+    reread3:[Math.max(0,...Object.values(p.reads||{})),3], reread5:[Math.max(0,...Object.values(p.reads||{})),5],
+    reads20:[Object.values(p.reads||{}).reduce((a,x)=>a+x,0),20], readdays7:[(p.readDays||[]).length,7],
+    rereadall:[Object.values(p.reads||{}).filter(x=>x>=3).length,5], fixer:[p.fixed,10], fixer25:[p.fixed,25],
     stars30:[st,30], stars60:[st,60], final:[fp,PASS], final90:[fp,90]})[id] || [0,1];
 }
 const TITLES = [
@@ -608,6 +626,9 @@ function mergeProgress(a, b){
   out.wrong = newer.wrong.slice();
   out.studied = Object.assign({}, a.studied, b.studied, newer.studied);
   out.days = [...new Set([...a.days, ...b.days])];
+  out.reads = {...a.reads}; Object.entries(b.reads).forEach(([k,v]) => { out.reads[k] = Math.max(out.reads[k]||0, v); });
+  out.readLog = {...a.readLog}; Object.entries(b.readLog).forEach(([k,v]) => { if(!out.readLog[k] || v > out.readLog[k]) out.readLog[k] = v; });
+  out.readDays = [...new Set([...a.readDays, ...b.readDays])];
   out.seenB = [...new Set([...a.seenB, ...b.seenB])];
   out.ans = a.ans.n >= b.ans.n ? {...a.ans} : {...b.ans};
   const lg = {}; a.log.concat(b.log).forEach(x => lg[x.t+"|"+x.k] = x); out.log = Object.values(lg).sort((x,y)=>x.t-y.t).slice(-120);
@@ -789,9 +810,10 @@ function load(){
 }
 let db = load();
 function save(){ try { if(db.current && db.players[db.current]) db.players[db.current].ts = Date.now(); localStorage.setItem(KEY, JSON.stringify(db)); } catch(e){} if(SRV) syncSoon(); }
-function fix(p){ p.levels = p.levels||{}; p.badges = p.badges||[]; p.wrong = p.wrong||[]; p.fixed = p.fixed||0; p.bestStreak = p.bestStreak||0; p.studied = p.studied||{}; p.days = p.days||[]; p.seenB = p.seenB||p.badges.slice(); p.ans = p.ans||{n:0,ok:0}; p.log = p.log||[]; p.helps = p.helps||0; p.helpOpen = p.helpOpen||0; return p; }
+function fix(p){ p.levels = p.levels||{}; p.badges = p.badges||[]; p.wrong = p.wrong||[]; p.fixed = p.fixed||0; p.bestStreak = p.bestStreak||0; p.studied = p.studied||{}; p.days = p.days||[]; p.seenB = p.seenB||p.badges.slice(); p.ans = p.ans||{n:0,ok:0}; p.reads = p.reads||{}; p.readLog = p.readLog||{}; p.readDays = p.readDays||[]; p.log = p.log||[]; p.helps = p.helps||0; p.helpOpen = p.helpOpen||0; return p; }
 const me = () => fix(db.players[db.current]);
-const total = p => Object.values(p.levels).reduce((a,l)=>a+l.score,0);
+const readPts = p => Object.keys(Object.assign({}, p.studied||{}, p.reads||{})).reduce((a,id) => { const n = (p.reads||{})[id] || ((p.studied||{})[id] ? 1 : 0); return a + (n ? 20 + Math.min(n-1, 4)*5 : 0); }, 0);
+const total = p => Object.values(p.levels).reduce((a,l)=>a+l.score,0) + readPts(p);
 const starsTot = p => Object.values(p.levels).reduce((a,l)=>a+l.stars,0);
 const doneCount = p => LEVELS.filter(l => p.levels[l.id] && p.levels[l.id].pct >= PASS).length;
 const modDone = p => MOD_ITEMS.filter(m => p.levels[m.id] && p.levels[m.id].pct >= PASS).length;
@@ -1057,7 +1079,7 @@ function screenModule(id, tab){
     ${(st.tablas&&st.tablas.length)?`<div class="sec">Tablas</div>${st.tablas.map(tableHTML).join("")}`:""}
     <div class="sec">Para memorizar</div>
     <ul class="keys">${st.claves.map(c=>`<li>${esc(c)}</li>`).join("")}</ul>
-    <button class="btn ${p.studied[id]?"ghost":""}" onclick="toggleStudied('${id}')">${p.studied[id]?"✔ Marcado como estudiado (tocá para quitar)":"Marcar como estudiado"}</button>
+    ${readBoxHTML(id)}
     <button class="btn" onclick="screenModule('${id}','juegos')">Ir a los juegos</button>`;
   }
   app.innerHTML = `
@@ -1733,13 +1755,14 @@ function asistResumen(id){
   const st = STUDYD[id], m = MOD_ITEMS.find(x=>x.id===id); if(!st || !m) return;
   setNav("ia");
   app.innerHTML = `<div class="vstick">${asistTop()}<button class="chip vback" onclick="screenAsistente()">‹ Volver a la conversación</button></div>
-  <div class="mh vres"><div class="ico">${m.icon}</div><div><small>📖 Resumen · Módulo ${m.n}</small><h2>${esc(m.name)}</h2></div></div>
+  <div class="mh vres"><div class="ico">${m.icon}</div><div><small>📖 Resumen · Módulo ${m.n} ${readInfo(me(),id).n?`<span class="rbc rbc-${id}">📖 ${readInfo(me(),id).n}</span>`:""}</small><h2>${esc(m.name)}</h2></div></div>
   <div class="theory"><b>Objetivo:</b> ${esc(st.objetivo)}</div>
   ${st.resumen.map(s=>`<div class="rs"><h3>${esc(s.t)}</h3><ul>${s.items.map(fmtItem).join("")}</ul></div>`).join("")}
   ${(st.formulas&&st.formulas.length)?`<div class="sec">Fórmulas</div>${st.formulas.map(f=>`
     <div class="fm"><h4>${esc(f.n)}</h4><div class="eq">${esc(f.f)}</div><p>${esc(f.u)}</p><p class="ex"><b>Ejemplo:</b> ${esc(f.e)}</p></div>`).join("")}`:""}
   ${(st.tablas&&st.tablas.length)?`<div class="sec">Tablas</div>${st.tablas.map(tableHTML).join("")}`:""}
   ${(st.claves&&st.claves.length)?`<div class="sec">Para memorizar</div><ul class="keys">${st.claves.map(c=>`<li>${esc(c)}</li>`).join("")}</ul>`:""}
+  ${readBoxHTML(id)}
   <div style="height:30px"></div>`;
   window.scrollTo(0,0);
 }
@@ -2189,7 +2212,8 @@ function asistFull(){
   const b = document.querySelector(".asfb"); if(b){ b.textContent = ASFULL ? "⤡" : "⤢"; b.title = ASFULL ? "Achicar" : "Pantalla completa"; }
 }
 window.__asistOpen = function(sheet){
-  if(VOLTI){ ASHEET = true; document.body.classList.add("asheet");
+  if(VOLTI){ ASHEET = true; document.body.classList.add("asheet"); try { db = load(); } catch(_){}
+    const rb = document.querySelector(".readbox"); if(rb){ const id = rb.id.slice(3); rb.outerHTML = readBoxHTML(id); }
     if(!document.getElementById("chat") && !document.querySelector(".vres")) screenAsistente();
     else if(VSCROLL != null){ const y = VSCROLL; [0,60,200].forEach(t => setTimeout(()=>window.scrollTo(0,y), t)); }
     return; }
@@ -2204,6 +2228,35 @@ window.__asistClose = function(){
   if(!(window.__quizBack && window.__quizBack())) screenHome();
   return was;
 };
+
+
+/* ---------- LECTURA DE RESÚMENES: marcar como leído, contador y puntos ---------- */
+const todayStr = () => new Date().toLocaleDateString("sv");
+function readInfo(p, id){ const n = (p.reads||{})[id] || ((p.studied||{})[id] ? 1 : 0); const last = (p.readLog||{})[id] || null; return {n, last, today: last === todayStr()}; }
+function readBoxHTML(id){
+  const p = me(), r = readInfo(p, id);
+  const next = r.n===0 ? 20 : (r.n<5 ? 5 : 0);
+  const lastTxt = r.last ? (r.today ? "hoy" : new Date(r.last+"T12:00").toLocaleDateString("es-AR",{day:"2-digit",month:"2-digit"})) : "";
+  return `<div class="readbox ${r.n?"done":""}" id="rb-${id}">
+    <div class="rbi"><span class="rbn">${r.n}</span><div><b>${r.n ? `Leído ${r.n} ${r.n===1?"vez":"veces"}` : "Todavía no lo marcaste como leído"}</b><small>${r.n ? `Última lectura: ${lastTxt}` : "Al terminar de leer, marcalo y sumá puntos"}</small></div></div>
+    ${r.today && r.n ? `<button class="btn ghost" disabled>✔ Leído hoy · mañana suma otra lectura</button>`
+      : `<button class="btn rbbtn" onclick="markRead('${id}')">${r.n ? `🔁 Lo leí otra vez${next?` · +${next} pts`:""}` : `✔ Marcar como leído · +20 pts`}</button>`}
+  </div>`;
+}
+function markRead(id){
+  if(VOLTI){ try { db = load(); } catch(_){} }
+  const p = me(); if(!p) return;
+  const r = readInfo(p, id); if(r.today && r.n){ toast("Ya lo leíste hoy. Mañana suma otra lectura."); return; }
+  const a = rankSnap(), t = todayStr(), pts = r.n===0 ? 20 : (r.n<5 ? 5 : 0);
+  p.reads[id] = r.n + 1; p.readLog[id] = t; p.studied[id] = true; if(!p.readDays.includes(t)) p.readDays.push(t);
+  awardBadges(p); save();
+  try { window.parent !== window && window.parent.__voltiSaved && window.parent.__voltiSaved(); } catch(_){}
+  const box = document.getElementById("rb-"+id); if(box){ box.outerHTML = readBoxHTML(id); const nb = document.getElementById("rb-"+id); if(nb){ nb.classList.add("pop"); } }
+  document.querySelectorAll(".rbc-"+id).forEach(el => el.textContent = "📖 " + (r.n+1));
+  toast(pts ? `📖 +${pts} pts · ${r.n===0 ? "módulo leído" : "lectura número "+(r.n+1)}` : "📖 Lectura registrada");
+  rankCheck(a);
+}
+window.__reloadDB = function(){ try { db = load(); } catch(_){} if(!S && document.querySelector("#app .hello")) screenHome(); };
 
 /* ---------- SUBIR DE RANKING / RANGO: misma animación que los premios ---------- */
 function rankSnap(){ try{ const r = ranking(); return {pos: r.findIndex(x=>x.n===db.current)+1, n: r.length, title: titleFor(total(me()))}; }catch(_){ return null; } }
