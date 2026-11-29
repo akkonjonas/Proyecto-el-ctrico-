@@ -261,7 +261,7 @@ footer{border-top:1px solid var(--ln);text-align:center;color:var(--mut);font-si
 .thb{flex:none!important;width:46px;min-width:46px;padding:0!important;display:grid!important;place-items:center;border:1px solid var(--ln)!important;color:var(--ink)!important;margin-left:auto}
 .thb .moon{display:none}:root[data-theme=dark] .thb .sun{display:none}:root[data-theme=dark] .thb .moon{display:block}
 @media(max-width:600px){.tabs{gap:2px;padding:6px 8px}.tabs [role=tab]{flex-direction:column;gap:2px;min-height:52px;padding:2px 6px!important;font-size:11.5px;flex:1 1 0;min-width:56px}.tabs .ti{width:20px;height:20px}.tabs [role=tab]{min-width:44px!important;padding:2px 2px!important;font-size:11px!important}.tabs .thb{width:38px;min-width:38px}.tabs{padding:6px 6px!important}.tabs .cnt{position:absolute;margin:0 0 0 26px;top:4px;font-size:11px;line-height:16px;min-width:16px;padding:0 4px}.tabs [role=tab]{position:relative}}
-.ecp{display:inline-flex;align-items:center;gap:7px;font-weight:600;--cpc:var(--mut)}
+details.gstep{scroll-margin-top:96px}.aver{display:block;margin-top:3px;font:600 11px Barlow,sans-serif;letter-spacing:.6px;color:var(--cpc,#8a9bab);opacity:.75}.ecp{display:inline-flex;align-items:center;gap:7px;font-weight:600;--cpc:var(--mut)}
 .icp .ecp{--cpc:#8a9bab}
 .ecp svg{width:15px;height:15px;fill:#ffd23f;flex:none;animation:zap 2.6s infinite}
 .ecpt{background:linear-gradient(100deg,var(--cpc) 0 42%,#ffd23f 47%,#fffbe6 50%,#ffd23f 53%,var(--cpc) 58% 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sweep 2.6s linear infinite}
@@ -509,7 +509,7 @@ html{scroll-padding-top:72px}
   <path class="ib" d="M97,30 L76,65 L89,65 L82,93 L106,55 L93,55 Z"/></svg>
  <div class="it"><h1>Electro <span style="color:#ffd23f">JS</span></h1><p>Proyecto eléctrico · Quiz · Categoría III · ERSeP Córdoba</p></div>
  <div class="cta" id="cta"></div>
- <p class="icp"><span class="ecp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span class="ecpt">© Desarrollado por Jonás Silva</span></span></p>
+ <p class="icp"><span class="ecp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span class="ecpt">© Desarrollado por Jonás Silva</span></span><span class="aver">Versión 5.8</span></p>
 </div>
 <div class="ov" id="ov" hidden role="status" aria-live="polite"><div class="ovb">
  <svg viewBox="0 0 180 120" aria-hidden="true"><circle class="glow" cx="90" cy="60" r="34"/>
@@ -519,8 +519,8 @@ html{scroll-padding-top:72px}
  <b id="ovT">Preparando el PDF…</b><span id="ovS">Calculando el proyecto</span>
 </div></div>
 
-<section id="vQuiz" hidden><div class="qload" id="qLoad"><div class="qlogo"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.2" class="qring"/><path d="M13.4 4.6 7.9 13h3.8l-1.3 6.4 5.6-8.6h-3.8z"/></svg></div><b class="qname">Electro <i>Quiz</i></b><span class="qtxt">Cargando quiz…</span><div class="qbar"><i></i></div><span class="ecp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span class="ecpt">© Desarrollado por Jonás Silva</span></span></div></section>
-<footer class="band"><span class="ecp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span class="ecpt">© Desarrollado por Jonás Silva</span></span></footer>
+<section id="vQuiz" hidden><div class="qload" id="qLoad"><div class="qlogo"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.2" class="qring"/><path d="M13.4 4.6 7.9 13h3.8l-1.3 6.4 5.6-8.6h-3.8z"/></svg></div><b class="qname">Electro <i>Quiz</i></b><span class="qtxt">Cargando quiz…</span><div class="qbar"><i></i></div><span class="ecp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span class="ecpt">© Desarrollado por Jonás Silva</span></span><span class="aver">Versión 5.8</span></div></section>
+<footer class="band"><span class="ecp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span class="ecpt">© Desarrollado por Jonás Silva</span></span><span class="aver">Versión 5.8</span></footer>
 
 <script>
 {
@@ -1746,6 +1746,9 @@ function renderGui(m){guiM=m;document.querySelectorAll('[data-gm]').forEach(b=>b
  const ruta=`<nav class="gruta" aria-label="Ruta del proyecto"><b>Ruta del proyecto ${T?'trifásico':'monofásico'}</b><ol><li>Dibujar el plano</li>${L.map(s=>`<li>${s.t}</li>`).join('')}<li>Planilla resumen</li><li>Entrega del proyecto</li></ol></nav>`;
  let n=0;$('guiBody').innerHTML=ruta+`<h2 class="ph gph">Antes de empezar</h2>`+guiCard(n,GUI_PLANO)+P_.map((p,pi)=>`<h2 class="ph gph">${p}</h2>`+L.filter(s=>s.ph===pi).map(s=>guiCard(s.id.slice(1),s)).join('')).join('')+`<h2 class="ph gph">Cierre</h2>`+GUI_FIN.map((s,i)=>guiCard(['R','E'][i],s)).join('')}
 $('tGui').addEventListener('click',()=>tab('gui'));
+$('guiBody').addEventListener('toggle',e=>{const d=e.target;if(!d.classList||!d.classList.contains('gstep')||!d.open)return;
+ $('guiBody').querySelectorAll('details.gstep[open]').forEach(o=>{if(o!==d)o.open=false});
+ requestAnimationFrame(()=>{const r=d.getBoundingClientRect();if(r.top<70||r.top>innerHeight*.6)d.scrollIntoView({block:'start',behavior:'smooth'})})},true);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-gm]');if(b)renderGui(b.dataset.gm)});
 
 {const root=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)');const cur=()=>root.getAttribute('data-theme')||(mq.matches?'dark':'light');
