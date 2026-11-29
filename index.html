@@ -300,7 +300,7 @@ body.asist{overflow:hidden}
 @media(prefers-reduced-motion:reduce){#asBub,.licbar,body.asist #vQuiz{animation:none}}
 
 #pinOv{position:fixed;left:0;right:0;bottom:0;top:var(--ptop,62px);z-index:18;display:flex;align-items:center;justify-content:center;padding:16px;background:color-mix(in srgb,var(--bg) 35%,transparent);-webkit-backdrop-filter:blur(9px) saturate(.8);backdrop-filter:blur(9px) saturate(.8);animation:fadeIn .3s}
-#pinOv[hidden]{display:none}
+#pinOv[hidden]{display:none}#pinOv.only .pinbox{display:none}
 #pinOv.ok{animation:pinOut .5s ease forwards}
 @keyframes pinOut{to{opacity:0;-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}}
 .pinbox{width:min(320px,100%);text-align:center;background:var(--card,#fff);border:1px solid var(--ln);border-radius:22px;padding:20px 18px;box-shadow:0 18px 50px rgba(0,0,0,.25);animation:pinIn .45s cubic-bezier(.2,1.4,.4,1)}
@@ -325,6 +325,36 @@ body.asist{overflow:hidden}
 #pinLock{position:fixed;left:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;width:38px;height:38px;border-radius:50%;border:1px solid var(--ln);background:var(--card,#fff);font-size:16px;box-shadow:0 4px 12px rgba(0,0,0,.18);cursor:pointer;opacity:.85}
 #pinLock[hidden]{display:none}
 @media(prefers-reduced-motion:reduce){#pinOv,.pinbox,.pinlk path{animation:none}}
+
+#calcBub{position:fixed;right:14px;bottom:calc(70px + env(safe-area-inset-bottom));z-index:30;width:46px;height:46px;border-radius:50%;border:1.5px solid #f5b301;background:radial-gradient(circle at 35% 30%,#2a2f3a,#0f1115);box-shadow:0 6px 16px rgba(0,0,0,.35),0 0 12px rgba(245,179,1,.25);display:grid;place-items:center;padding:0;cursor:pointer;opacity:.94;animation:bubIn .5s .1s cubic-bezier(.2,1.6,.4,1) both;transition:transform .2s}
+#calcBub[hidden]{display:none}
+#calcBub:active{transform:scale(.88)}#calcBub.open{transform:rotate(-12deg) scale(.92)}
+#calcBub svg{width:24px;height:24px}#calcBub .cb1{fill:none;stroke:#f5b301;stroke-width:1.6}#calcBub .cb2{fill:#ffd23f}
+#calcBub .cb3{stroke:#f5b301;stroke-width:1.8;stroke-linecap:round}#calcBub .cb4{stroke:#ffd23f;stroke-width:2;stroke-linecap:round}
+body.inquiz #calcBub{bottom:calc(132px + env(safe-area-inset-bottom))}
+body.inquiz #calcBox{bottom:calc(188px + env(safe-area-inset-bottom))}
+#calcBox{position:fixed;right:12px;bottom:calc(126px + env(safe-area-inset-bottom));z-index:61;width:min(300px,calc(100vw - 24px));background:#12151b;color:#eef1f4;border:1px solid #f5b301;border-radius:20px;padding:12px;box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 24px rgba(245,179,1,.25);transform-origin:calc(100% - 30px) calc(100% + 40px);animation:calcIn .35s cubic-bezier(.2,1.3,.4,1)}
+#calcBox.out{animation:calcOut .22s ease-in forwards}
+@keyframes calcIn{from{transform:scale(.2);opacity:0}}@keyframes calcOut{to{transform:scale(.2);opacity:0}}
+#calcBox .ch{display:flex;align-items:center;gap:8px;margin-bottom:8px;cursor:grab;touch-action:none;user-select:none}#calcBox .ch .grip{width:34px;height:4px;border-radius:2px;background:#2c323d;margin:0 auto}
+#calcBox .ch svg{width:24px;height:24px}#calcBox .ch circle{fill:none;stroke:#f5b301;stroke-width:1.3}#calcBox .ch path{fill:#ffd23f;animation:zap 2.6s infinite}
+#calcBox .ch b{font-size:15px;letter-spacing:.02em}#calcBox .ch b i{font-style:normal;color:#f5b301}
+#calcBox .cx{margin-left:auto;background:#1e232c;border:1px solid #2c323d;color:#9aa3b2;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:13px}
+#calcBox .cd{background:#0b0d11;border:1px solid #232833;border-radius:14px;padding:10px 12px;text-align:right;margin-bottom:10px;overflow:hidden;position:relative}
+#calcBox .ce{min-height:18px;font-size:13px;color:#8a93a3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#calcBox .cr{font:700 30px/1.25 system-ui,sans-serif;color:#fff;white-space:nowrap;overflow-x:auto;scrollbar-width:none}#calcBox .cr.sm{font-size:21px}
+#calcBox.zap .cd{animation:cdZap .6s ease-out}#calcBox.zap .cr{animation:crZap .6s ease-out}
+@keyframes cdZap{0%{box-shadow:inset 0 0 0 1px #f5b301,0 0 0 rgba(245,179,1,0)}30%{box-shadow:inset 0 0 0 2px #ffd23f,0 0 22px rgba(255,210,63,.7)}100%{box-shadow:none}}
+@keyframes crZap{0%{color:#fff}25%{color:#ffd23f;text-shadow:0 0 12px #f5b301}100%{color:#fff;text-shadow:none}}
+#calcBox.shake{animation:cshake .35s}@keyframes cshake{25%{transform:translateX(-6px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+#calcBox .ck{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+#calcBox .ck button{position:relative;overflow:hidden;height:48px;border-radius:13px;border:1px solid #262b35;background:#1b1f27;color:#eef1f4;font:600 20px system-ui,sans-serif;cursor:pointer;transition:transform .08s}
+#calcBox .ck button:active{transform:scale(.92)}
+#calcBox .ck .k-o{color:#ffd23f;background:#221f14;border-color:#3a3218}
+#calcBox .ck .k-c{color:#9aa3b2;font-size:15px}
+#calcBox .ck .k-eq{background:linear-gradient(135deg,#ffd23f,#f5b301);color:#111;border:0;font-weight:800}
+#calcBox .ck button.hit::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(255,210,63,.55),transparent 65%);animation:khit .4s ease-out forwards}
+@keyframes khit{from{opacity:1;transform:scale(.3)}to{opacity:0;transform:scale(1.6)}}
 .tabs{transition:transform .28s ease}#vQuiz{position:fixed;left:0;right:0;bottom:0;top:var(--qtop,62px);z-index:5;background:#0f1115}#vQuiz iframe{display:block;width:100%;height:100%;border:0;background:#0f1115}.qload{position:absolute;inset:0;z-index:2;background:#0f1115;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#9aa3b2;font:500 15px Barlow,sans-serif;transition:opacity .45s}.qload.out{opacity:0;pointer-events:none}.qlogo svg{width:96px;height:96px;overflow:visible}.qlogo path{fill:#f5b301;animation:zap 1.6s infinite}.qring{fill:#171a21;stroke:#f5b301;stroke-width:1.1;stroke-dasharray:64.1;stroke-dashoffset:64.1;animation:qring 1.4s ease-out forwards}@keyframes qring{to{stroke-dashoffset:0}}.qname{font:700 30px Barlow,sans-serif;color:#fff;margin-top:6px}.qname i{font-style:normal;color:#f5b301}.qtxt{font-size:14px}.qbar{width:180px;height:4px;border-radius:2px;background:#232833;overflow:hidden;margin-bottom:26px}.qbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f5b301,#fffbe6,#f5b301);box-shadow:0 0 8px #f5b301}.qload.run .qbar i{animation:qfill 7s linear forwards}@keyframes qfill{to{width:100%}}.qload .ecp{--cpc:#8a9bab;font-size:13px}@keyframes qpulse{50%{opacity:.35;transform:scale(.9)}}body.inquiz,body.gated{overflow:hidden}body.gated #vQuiz{top:0!important;z-index:150}body.gated #qLoad{display:none}body.inquiz footer{display:none}.qload[hidden]{display:none}.tabs.hid{transform:translateY(-110%)}
 @keyframes tpop{0%{transform:scale(.7)}100%{transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.vin-r,.vin-l{animation:fadeIn .15s}.tabs [role=tab][aria-selected=true] .ti,.tabs [role=tab][aria-selected=true] .tl{animation:none}.tabs{transition:none}}
@@ -373,6 +403,7 @@ html{scroll-padding-top:72px}
 <div class="licbar" id="licBar" hidden><span id="licTx"></span><button id="licBtn" type="button">📲 Pedir renovación</button></div>
 <button id="asBub" type="button" aria-label="Asistente" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="bb" d="M12 3c5 0 9 3.4 9 7.6S17 18.2 12 18.2c-.9 0-1.8-.1-2.6-.3L5 20.5l1.1-3.9C4.2 15.2 3 13 3 10.6 3 6.4 7 3 12 3z"/><path class="bz" d="M12.9 6.2 9.4 11.4h2.4l-.8 3.7 3.6-5.3h-2.4z"/></svg></button>
 <div id="asBack" hidden></div>
+<button id="calcBub" type="button" aria-label="Calculadora" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="cb1" x="5" y="3" width="14" height="18" rx="3"/><rect class="cb2" x="7.5" y="5.5" width="9" height="4" rx="1"/><path class="cb3" d="M8.5 12.5h1M11.5 12.5h1M14.5 12.5h1M8.5 15.5h1M11.5 15.5h1M8.5 18.2h1M11.5 18.2h1"/><path class="cb4" d="M15 14.6v4.2"/></svg></button>
 <div id="pinOv" hidden><div class="pinbox">
   <div class="pinlk"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.2"/><path d="M13.4 4.6 7.9 13h3.8l-1.3 6.4 5.6-8.6h-3.8z"/></svg><span>🔒</span></div>
   <h2 id="pinT">Sección privada</h2>
@@ -1360,8 +1391,8 @@ const PIN_H='b1ab1e892617f210425f658cf1d361b5489028c8771b56d845fe1c62c1fbc8b0',P
 let pinBuf='',pinOk=false;try{pinOk=sessionStorage.getItem('ejs_pin_ok')==='1'}catch(e){}
 async function pinHash(t){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return t==='2022'?PIN_H:''}}
 function pinTop(){const b=document.querySelector('.tabs');if(b)document.documentElement.style.setProperty('--ptop',Math.max(0,Math.round(b.getBoundingClientRect().bottom))+'px')}
-function pinSync(n){n=n||curTab;const need=PIN_TABS.includes(n)&&!pinOk;const o=$('pinOv');
-  if(need){pinTop();if(o.hidden){o.hidden=false;o.classList.remove('ok');pinBuf='';pinDots();$('pinT').textContent=n==='cli'?'Clientes · privado':'Proyecto · privado'}}
+function pinSync(n,ask){n=n||curTab;const need=PIN_TABS.includes(n)&&!pinOk;const o=$('pinOv');
+  if(need){pinTop();if(o.hidden){o.hidden=false;o.classList.remove('ok')}o.classList.toggle('only',!ask);if(ask){pinBuf='';pinDots();$('pinS').textContent='Ingresá el PIN para usar esta sección';$('pinT').textContent=n==='cli'?'Clientes · privado':'Proyecto · privado'}}
   else o.hidden=true;
   $('pinLock').hidden=!(PIN_TABS.includes(n)&&pinOk);}
 function pinDots(cls){const d=$('pinDots');d.className='pindots'+(cls?' '+cls:'');[...d.children].forEach((i,k)=>i.classList.toggle('on',k<pinBuf.length))}
@@ -1376,6 +1407,7 @@ async function pinKey(k){
 document.querySelector('.pinkeys').innerHTML=['1','2','3','4','5','6','7','8','9','0','x'].map(k=>`<button type="button" class="${k==='0'?'k0':k==='x'?'kx':''}" data-k="${k}">${k==='x'?'⌫':k}</button>`).join('');
 document.querySelector('.pinkeys').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pinKey(b.dataset.k)});
 document.addEventListener('keydown',e=>{if($('pinOv').hidden)return;if(/^[0-9]$/.test(e.key))pinKey(e.key);else if(e.key==='Backspace')pinKey('x')});
+['tProy','tCli'].forEach(id=>$(id).addEventListener('click',()=>setTimeout(()=>pinSync(id==='tCli'?'cli':'proy',true),20)));
 $('pinOv').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>tab(b.dataset.go));
 $('pinLock').onclick=()=>{pinOk=false;try{sessionStorage.removeItem('ejs_pin_ok')}catch(e){}pinSync();toast&&toast('🔒 Sección bloqueada')};
 addEventListener('resize',()=>{if(!$('pinOv').hidden)pinTop()});
@@ -1396,6 +1428,92 @@ $('licBtn').onclick=()=>{try{const w=document.getElementById('qFrame').contentWi
   window.open('https://wa.me/5493541339376?text='+encodeURIComponent('⚡ *ELECTRO JS* · Renovación de licencia ⚡\nhttps://akkonjonas.github.io/Proyecto-el-ctrico-/\n\n👋 ¡Hola profe! Quiero renovar mi licencia para seguir estudiando. ¡Gracias! 🙌'),'_blank')};
 licBarUpdate();setInterval(licBarUpdate,60*60*1000);
 
+
+/* ---------- CALCULECTRO en burbuja (disponible en toda la app) ---------- */
+const CALC = {expr:"", res:"", ans:null};
+function calcOpen(){
+  if(document.getElementById("calcBox")) return;
+  const keys = [["C","k-c"],["⌫","k-c"],["%","k-o"],["÷","k-o"],["7"],["8"],["9"],["×","k-o"],["4"],["5"],["6"],["−","k-o"],["1"],["2"],["3"],["+","k-o"],["ANS","k-c"],["0"],[",",""],["=","k-eq"]];
+  const b = document.createElement("div"); b.id = "calcBox";
+  b.innerHTML = `<div class="ch"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.2"/><path d="M13.4 4.6 7.9 13h3.8l-1.3 6.4 5.6-8.6h-3.8z"/></svg><b>Calcu<i>lectro</i></b><span class="grip"></span><button class="cx" aria-label="Cerrar">✕</button></div>
+    <div class="cd"><div class="ce" id="cE"></div><div class="cr" id="cR">0</div></div>
+    <div class="ck">${keys.map(([k,c])=>`<button class="${c||""}" data-k="${k}">${k}</button>`).join("")}</div>`;
+  document.body.appendChild(b);
+  b.querySelector(".cx").onclick = calcClose;
+  const h = b.querySelector(".ch"); let d = null;
+  h.addEventListener("pointerdown", e => { if(e.target.closest(".cx")) return; const r = b.getBoundingClientRect(); d = {x:e.clientX-r.left, y:e.clientY-r.top}; h.setPointerCapture(e.pointerId); });
+  h.addEventListener("pointermove", e => { if(!d) return; const W = b.offsetWidth, H = b.offsetHeight;
+    b.style.left = Math.max(4, Math.min(innerWidth-W-4, e.clientX-d.x))+"px"; b.style.top = Math.max(4, Math.min(innerHeight-H-4, e.clientY-d.y))+"px"; b.style.right = "auto"; b.style.bottom = "auto"; });
+  h.addEventListener("pointerup", () => { d = null; });
+  b.querySelectorAll(".ck button").forEach(x => x.addEventListener("click", e => { calcPress(x.dataset.k); x.classList.remove("hit"); void x.offsetWidth; x.classList.add("hit"); }));
+  document.getElementById("calcBub").classList.add("open");
+  calcShow();
+}
+function calcClose(){
+  const b = document.getElementById("calcBox"); if(!b) return;
+  b.classList.add("out"); setTimeout(()=>b.remove(), 220);
+  const f = document.getElementById("calcBub"); if(f) f.classList.remove("open");
+}
+const calcOps = "+−×÷";
+function calcPress(k){
+  let e = CALC.expr;
+  if(k==="C"){ CALC.expr=""; CALC.res=""; return calcShow(); }
+  if(k==="⌫"){ CALC.expr = e.slice(0,-1); CALC.res=""; return calcShow(); }
+  if(k==="="){
+    const r = calcEval(e);
+    if(r===null){ calcShake(); return; }
+    CALC.res = calcFmt(r); CALC.ans = r; CALC.done = true; calcShow(true); return;
+  }
+  if(CALC.done){ CALC.done = false; if(!calcOps.includes(k) && k!=="%") e = ""; else e = String(CALC.ans).replace(".",","); CALC.res = ""; }
+  if(k==="ANS"){ if(CALC.ans===null) return; k = String(+CALC.ans.toFixed(10)).replace(".",","); }
+  if(calcOps.includes(k)){
+    if(!e && k!=="−") return;
+    if(calcOps.includes(e.slice(-1))) e = e.slice(0,-1);
+  }
+  if(k===","){ const last = e.split(/[+−×÷]/).pop(); if(last.includes(",")) return; if(!last) k = "0,"; }
+  if(k==="%" && (!e || calcOps.includes(e.slice(-1)) || e.slice(-1)==="%")) return;
+  CALC.expr = e + k; CALC.res = ""; calcShow();
+}
+function calcEval(e){
+  if(!e) return null;
+  const t = e.match(/\d+(?:,\d*)?%?|[+−×÷]/g); if(!t || t.join("")!==e) return null;
+  const vals = [], ops = [];
+  const prec = o => (o==="×"||o==="÷") ? 2 : 1;
+  const apply = () => { const o = ops.pop(), b = vals.pop(), a = vals.pop(); if(a===undefined||b===undefined) throw 0;
+    vals.push(o==="+"?a+b : o==="−"?a-b : o==="×"?a*b : a/b); };
+  try {
+    let expectNum = true, neg = false;
+    for(const x of t){
+      if(expectNum){
+        if(x==="−"){ neg = !neg; continue; }
+        if(calcOps.includes(x)) return null;
+        let v = parseFloat(x.replace(",",".").replace("%","")); if(x.endsWith("%")) v /= 100;
+        vals.push(neg ? -v : v); neg = false; expectNum = false;
+      } else {
+        while(ops.length && prec(ops[ops.length-1]) >= prec(x)) apply();
+        ops.push(x); expectNum = true;
+      }
+    }
+    if(expectNum) return null;
+    while(ops.length) apply();
+  } catch(_){ return null; }
+  const r = vals[0]; return isFinite(r) ? r : null;
+}
+function calcFmt(r){
+  const v = Math.round(r*1e6)/1e6;
+  const [i, d] = String(Math.abs(v)).split(".");
+  return (v<0?"−":"") + i.replace(/\B(?=(\d{3})+(?!\d))/g, ".") + (d ? ","+d : "");
+}
+function calcShow(eq){
+  const E = document.getElementById("cE"), Rr = document.getElementById("cR"); if(!E) return;
+  if(eq){ E.textContent = CALC.expr + " ="; Rr.textContent = CALC.res; const box = document.getElementById("calcBox"); box.classList.remove("zap"); void box.offsetWidth; box.classList.add("zap"); }
+  else { E.textContent = CALC.res ? "" : (CALC.ans!==null && !CALC.expr ? "ANS = "+calcFmt(CALC.ans) : ""); Rr.textContent = CALC.expr || "0"; }
+  Rr.classList.toggle("sm", Rr.textContent.length > 12);
+}
+function calcShake(){ const b = document.getElementById("calcBox"); if(!b) return; b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); }
+
+document.getElementById('calcBub').onclick=()=>document.getElementById('calcBox')?calcClose():calcOpen();
+
 /* ---------- asistente en burbuja ---------- */
 let QST={q:false,nav:'home'};
 window.__quizState=st=>{QST=Object.assign(QST,st);bubSync()};
@@ -1405,6 +1523,7 @@ function bubSync(){
   const ql=document.getElementById('qLoad'),loading=curTab==='quiz'&&ql&&!ql.hidden;
   const hide=window.__gating||intro||loading||document.body.classList.contains('asist')||(curTab==='quiz'&&(QST.q||QST.nav==='ia'));
   b.hidden=!!hide;
+  const cb=document.getElementById('calcBub');if(cb){const ch=window.__gating||intro||loading||document.body.classList.contains('asist')||(curTab==='quiz'&&QST.q);cb.hidden=!!ch;if(ch&&typeof calcClose==='function')calcClose()}
 }
 function asistOpen(){
   if(curTab==='quiz'){try{document.getElementById('qFrame').contentWindow.__asistOpen(false)}catch(e){}return}
