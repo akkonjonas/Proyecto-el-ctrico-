@@ -441,6 +441,7 @@ body.asheet .chatin{bottom:0;padding-bottom:calc(8px + env(safe-area-inset-botto
 .rbi b{display:block;font-size:14.5px}.rbi small{color:var(--mut);font-size:12.5px}
 .readbox .btn{margin:0;width:100%}
 .rbc{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok);font-size:11px}
+.hcempty{background:var(--card);border:1px dashed var(--line);border-radius:var(--r);padding:12px 14px;font-size:13.5px;color:var(--mut);margin-bottom:10px}
 </style>
 </head>
 <body>
@@ -891,8 +892,11 @@ function screenHome(){
   </div>
   <div class="sec">Continuar donde dejé</div>
   ${contCards(p)}
-  ${nw ? hubCard("🛠️","Repasar errores",`${nw} pregunta${nw===1?"":"s"} para reforzar`,"startSession('rev',0)",true) : ""}
-  ${hubCard("🏆","Examen final",fin?`Mejor: ${fin.pct}% · ${fin.score} pts`:FINAL.desc,"startSession('final',0)")}
+  <div class="sec">Repasar errores</div>
+  ${nw ? hubCard("🛠️","Repasar errores",`${nw} pregunta${nw===1?"":"s"} que fallaste para reforzar`,"startSession('rev',0)",true)
+       : `<div class="hcempty">✅ No tenés errores pendientes. Las preguntas que falles van a aparecer acá para repasarlas.</div>`}
+  <div class="sec">Examen final</div>
+  ${hubCard("🏆","Examen final",fin?`Mejor: ${fin.pct}% · ${fin.score} pts${fin.pct>=PASS?" · aprobado ✔":""}`:FINAL.desc,"startSession('final',0)")}
   <div class="sec">Para consultar</div>
   ${hubCard("💬","Volti · asistente del curso","Preguntale y te responde con tus resúmenes","goAsist()",true)}
   ${hubCard("⚖️","Normas y leyes AEA · IRAM · ERSeP","Lo que debe saber un Categoría III","goNormas()")}
