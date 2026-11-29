@@ -509,7 +509,7 @@ html{scroll-padding-top:72px}
   <path class="ib" d="M97,30 L76,65 L89,65 L82,93 L106,55 L93,55 Z"/></svg>
  <div class="it"><h1>Electro <span style="color:#ffd23f">JS</span></h1><p>Proyecto eléctrico · Quiz · Categoría III · ERSeP Córdoba</p></div>
  <div class="cta" id="cta"></div>
- <p class="icp"><span class="ecp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span class="ecpt">© Desarrollado por Jonás Silva</span></span><span class="aver">Versión 5.8</span></p>
+ <p class="icp"><span class="ecp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span class="ecpt">© Desarrollado por Jonás Silva</span></span><span class="aver">Versión 5.9</span></p>
 </div>
 <div class="ov" id="ov" hidden role="status" aria-live="polite"><div class="ovb">
  <svg viewBox="0 0 180 120" aria-hidden="true"><circle class="glow" cx="90" cy="60" r="34"/>
@@ -519,8 +519,8 @@ html{scroll-padding-top:72px}
  <b id="ovT">Preparando el PDF…</b><span id="ovS">Calculando el proyecto</span>
 </div></div>
 
-<section id="vQuiz" hidden><div class="qload" id="qLoad"><div class="qlogo"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.2" class="qring"/><path d="M13.4 4.6 7.9 13h3.8l-1.3 6.4 5.6-8.6h-3.8z"/></svg></div><b class="qname">Electro <i>Quiz</i></b><span class="qtxt">Cargando quiz…</span><div class="qbar"><i></i></div><span class="ecp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span class="ecpt">© Desarrollado por Jonás Silva</span></span><span class="aver">Versión 5.8</span></div></section>
-<footer class="band"><span class="ecp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span class="ecpt">© Desarrollado por Jonás Silva</span></span><span class="aver">Versión 5.8</span></footer>
+<section id="vQuiz" hidden><div class="qload" id="qLoad"><div class="qlogo"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.2" class="qring"/><path d="M13.4 4.6 7.9 13h3.8l-1.3 6.4 5.6-8.6h-3.8z"/></svg></div><b class="qname">Electro <i>Quiz</i></b><span class="qtxt">Cargando quiz…</span><div class="qbar"><i></i></div><span class="ecp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span class="ecpt">© Desarrollado por Jonás Silva</span></span><span class="aver">Versión 5.9</span></div></section>
+<footer class="band"><span class="ecp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span class="ecpt">© Desarrollado por Jonás Silva</span></span><span class="aver">Versión 5.9</span></footer>
 
 <script>
 {
@@ -1446,11 +1446,12 @@ pinSync();
 /* ---------- herramientas habilitadas por la licencia ---------- */
 const TOOL_TAB={proy:'tProy',gui:'tGui',mat:'tMat',glo:'tGlo',cli:'tCli',quiz:'tQuiz'};
 function licTools(){let l=null;try{l=JSON.parse(localStorage.getItem('electro_lic'))}catch(e){}return l&&Array.isArray(l.tools)?l.tools:null}
+function toolOk(n){const t=licTools();return !t||!t.length||t.includes(n)}
 function toolGranted(n){const t=licTools();return !!(t&&t.includes(n))}
 function applyTools(){
   const t=licTools();
   Object.entries(TOOL_TAB).forEach(([k,id])=>{const b=document.getElementById(id);if(b)b.hidden=!!(t&&!t.includes(k))});
-  if(t&&t.length&&!t.includes(curTab)){const first=['proy','gui','mat','glo','cli','quiz'].find(k=>t.includes(k));if(first)tab(first,true)}
+  if(t&&t.length&&!t.includes(curTab)){const first=['proy','gui','mat','glo','cli','quiz'].find(k=>t.includes(k));if(first)setTimeout(()=>{if(!toolOk(curTab))tab(first,true)},0)}
   if(typeof pinSync==='function')pinSync();
 }
 function licBarUpdate(){
