@@ -442,6 +442,7 @@ body.asheet .chatin{bottom:0;padding-bottom:calc(8px + env(safe-area-inset-botto
 <script>window.CFG={API:/claude/.test(location.hostname)||!/^https?:/.test(location.protocol)?"":"https://dkwtfdzwlhzjvjeahxcp.supabase.co/functions/v1/clever-processor"};/* Pegá acá la dirección de tu función de Supabase (ver LEEME). Si queda vacío, la app funciona sin cuentas. */</script>
 <script src="preguntas.js"></script>
 <script>
+const VOLTI = /[?&]volti=1/.test(location.search), HOSTED = window.parent !== window && !VOLTI;
 /* ============ CONFIGURACIÓN ============ */
 const KEY = "electro_quiz_v2", OLDKEY = "electro_quiz_v1";
 const PASS = 70;          // % para aprobar
@@ -645,7 +646,7 @@ window.addEventListener("online", () => syncSoon());
 /* --- pantallas --- */
 let LMODE = "in", LFORM = false;
 /* --- candado de la app principal: la misma huella abre Proyecto y Quiz --- */
-const GATED = () => { try { return window.parent !== window && !!window.parent.__gating; } catch(_){ return false; } };
+const GATED = () => { try { return HOSTED && !!window.parent.__gating; } catch(_){ return false; } };
 const introOn = () => { try { const i = window.parent.document.getElementById("intro"); return !!(i && !i.hidden); } catch(_){ return false; } };
 const loginTitle = () => GATED() ? `Electro <span style="color:var(--acc)">JS</span>` : `Electro <span style="color:var(--acc)">Quiz</span>`;
 window.__gateGo = () => { if(document.getElementById("go") && knownName() && !LFORM && LMODE==="in" && webauthnOK()) doLoginSrv(); };
@@ -704,7 +705,7 @@ async function finishLogin(name, token){
   setSession({name, token, off: !token});
   try { localStorage.setItem("electro_lastname", name); } catch(e){}
   if(!(await licGate(name))) return;
-  try { window.parent !== window && window.parent.__authed && window.parent.__authed(); } catch(_){}
+  try { HOSTED && window.parent.__authed && window.parent.__authed(); } catch(_){}
   LFORM = false; LMODE = "in";
   try { await pullAndMerge(); } catch(e){ db.current = name; if(!db.players[name]) db.players[name] = newPlayer(); save(); }
   screenHome();
@@ -754,7 +755,7 @@ async function logoutSrv(){
   await syncNow();
   if(t) api({action:"logout", token:t}).catch(()=>{});
   setSession(null); db.current = null; save();
-  try { window.parent !== window && window.parent.__lockApp && window.parent.__lockApp(); } catch(_){}
+  try { HOSTED && window.parent.__lockApp && window.parent.__lockApp(); } catch(_){}
   screenLoginSrv();
 }
 async function remoteRanking(){
@@ -801,7 +802,7 @@ function ranking(){
 }
 function setNav(id){
   calcFab(false);
-  try { window.parent !== window && window.parent.__quizState && window.parent.__quizState({q:false, nav:id}); } catch(_){}
+  try { HOSTED && window.parent.__quizState && window.parent.__quizState({q:false, nav:id}); } catch(_){}
   clearTimeout(readT); readSave(); CURMOD = null;
   $("#nav").style.display = id ? "block" : "none";
   document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.id === "n-"+id));
@@ -961,7 +962,7 @@ function statTap(b, go){
   setTimeout(()=>{ b.classList.remove("zap"); b.querySelectorAll(".spark").forEach(x=>x.remove()); go(); }, 650);
 }
 /* Proyecto y Unifilar viven ahora en la app principal */
-function goProj(){ try{ parent.__goTab && parent.__goTab("proy"); }catch(_){} }
+function goProj(){ try{ window.parent !== window && parent.__goTab && parent.__goTab("proy"); }catch(_){} }
 
 /* ---------- NIVELES ---------- */
 function levelCard(L){
@@ -1116,7 +1117,7 @@ function screenQuestion(){
   ${keep?`<p class="qsave">💾 Tu avance se guarda solo en cada respuesta</p>`:""}`;
   window.scrollTo(0,0);
   calcFab(true, needsCalc(q));
-  try { window.parent !== window && window.parent.__quizState && window.parent.__quizState({q:true}); } catch(_){}
+  try { HOSTED && window.parent.__quizState && window.parent.__quizState({q:true}); } catch(_){}
 }
 function answer(i){
   if(S.done) return;
@@ -1308,9 +1309,10 @@ function badgeInfo(id){
 let PTAB = "mono", PSUB = "mono1";
 const PD = (typeof PROYECTO !== "undefined") ? PROYECTO : {};
 const ul = (a, cls) => (a&&a.length) ? `<ul class="${cls||""}">${a.map(x=>fmtItem(String(x))).join("")}</ul>` : "";
+function openRes(id){ if(VOLTI || ASHEET || document.getElementById("chat") || document.querySelector(".vres")) asistResumen(id); else screenModule(id,'resumen'); }
 function refChips(refs){
   return (refs||[]).filter(r=>MOD_ITEMS.some(m=>m.id===r)).map(r=>{const m=MOD_ITEMS.find(x=>x.id===r);
-    return `<button class="rc" onclick="screenModule('${r}','resumen')">${m.icon} Mód. ${m.n}</button>`;}).join("");
+    return `<button class="rc" onclick="openRes('${r}')">${m.icon} Mód. ${m.n}</button>`;}).join("");
 }
 function screenProyecto(tab, sub){ return goProj();
   if(needLogin()) return;
@@ -1772,7 +1774,7 @@ function askIA(txt){
     if(el) el.scrollIntoView({behavior:"smooth", block:"start"});
   }, 450);
 }
-const goAsist = () => screenAsistente();
+const goAsist = () => { if(HOSTED && window.parent.__openVolti) return window.parent.__openVolti(); screenAsistente(); };
 
 
 /* ---------- Tocar el menú de abajo durante una partida ---------- */
@@ -2095,7 +2097,7 @@ async function licFetch(name){
     if(!r.ok) return null;
     const d = await r.json(); if(!d || !d.status || d.status==="unknown") return null;
     LIC = Object.assign({}, d, {name, t:Date.now()}); try { localStorage.setItem("electro_lic", JSON.stringify(LIC)); } catch(_){}
-    try { window.parent !== window && window.parent.__licUpdate && window.parent.__licUpdate(); } catch(_){}
+    try { HOSTED && window.parent.__licUpdate && window.parent.__licUpdate(); } catch(_){}
     return LIC;
   }catch(e){ return null; }
 }
@@ -2120,7 +2122,7 @@ function licWarnHTML(){
   return `<div id="licw" class="licw">⏳ Tu licencia vence ${d===1?"mañana":"en "+d+" días"} (${new Date(l.expires_at).toLocaleDateString("es-AR")}). ${l.auto_days?"Se renueva sola.":`<button class="licwb" onclick="licWA()">📲 Pedir renovación</button>`}</div>`;
 }
 function screenLicVencida(name){
-  try { window.parent !== window && window.parent.__lockApp && window.parent.__lockApp(); } catch(_){}
+  try { HOSTED && window.parent.__lockApp && window.parent.__lockApp(); } catch(_){}
   S = null; setNav(null);
   const l = licOf(name) || {};
   app.innerHTML = `<div class="licx">
@@ -2141,7 +2143,7 @@ async function licRetry(){
   const l = await licFetch(name);
   if(!l){ m.textContent = "No se pudo verificar. Revisá tu conexión."; b.disabled = false; return; }
   if(licExpired(name)){ m.textContent = "Todavía figura vencida. Pedile a tu profesor que la renueve."; b.disabled = false; return; }
-  try { window.parent !== window && window.parent.__authed && window.parent.__authed(); } catch(_){}
+  try { HOSTED && window.parent.__authed && window.parent.__authed(); } catch(_){}
   if(db.current) screenHome(); else { try { await pullAndMerge(); } catch(e){} screenHome(); }
 }
 
@@ -2184,11 +2186,13 @@ function asistFull(){
   const b = document.querySelector(".asfb"); if(b){ b.textContent = ASFULL ? "⤡" : "⤢"; b.title = ASFULL ? "Achicar" : "Pantalla completa"; }
 }
 window.__asistOpen = function(sheet){
+  if(VOLTI){ ASHEET = true; document.body.classList.add("asheet"); if(!document.getElementById("chat") && !document.querySelector(".vres")) screenAsistente(); return; }
   ASHEET = !!sheet; ASAVED = S;
   document.body.classList.toggle("asheet", ASHEET);
   screenAsistente();
 };
 window.__asistClose = function(){
+  if(VOLTI){ ASFULL = false; const b = document.querySelector(".asfb"); if(b) b.textContent = "⤢"; return true; }
   const was = ASHEET; ASHEET = false; ASFULL = false; document.body.classList.remove("asheet");
   if(ASAVED){ S = ASAVED; ASAVED = null; if(S.done) next(); else screenQuestion(); return was; }
   if(!(window.__quizBack && window.__quizBack())) screenHome();
@@ -2214,8 +2218,9 @@ function rankCheck(a){
 document.addEventListener("toggle", e => { if(e.target.classList && e.target.classList.contains("ayuda") && e.target.open){ try{ const p=me(); p.helpOpen++; save(); }catch(_){} } }, true);
 
 /* ============ INICIO ============ */
-if(!SRV){ try{ window.parent!==window && window.parent.__authed && window.parent.__authed(); }catch(_){} }
-if(db.current && db.players[db.current] && (!SRV || (SESS && SESS.name===db.current))){ screenHome(); if(SRV) licGate(db.current); if(SRV) pullAndMerge().then(()=>{ if(!S && document.querySelector('.hello h2')) screenHome(); }).catch(e=>{ if(e.status===401){ setSession(null); screenLogin(); } }); }
+if(!SRV){ try{ HOSTED && window.parent.__authed && window.parent.__authed(); }catch(_){} }
+if(VOLTI){ ASHEET = true; document.body.classList.add("asheet"); if(db.current && db.players[db.current] && (!SRV || (SESS && SESS.name===db.current))) screenAsistente(); else app.innerHTML = '<p class="note" style="padding:30px 10px;text-align:center">Entrá a Electro JS con tu cuenta para usar a Volti.</p>'; }
+else if(db.current && db.players[db.current] && (!SRV || (SESS && SESS.name===db.current))){ screenHome(); if(SRV) licGate(db.current); if(SRV) pullAndMerge().then(()=>{ if(!S && document.querySelector('.hello h2')) screenHome(); }).catch(e=>{ if(e.status===401){ setSession(null); screenLogin(); } }); }
 else screenLogin();
 
 
@@ -2561,7 +2566,7 @@ function showResult(){
     const e = {n, a}, last = NAV[NAV.length-1];
     if(last && (last.n===n || same(last,e))){ NAV[NAV.length-1]=e; return; }
     NAV.push(e);
-    if(NAV.length>1){ try{ parent.__quizPush && parent.__quizPush(); }catch(_){} }
+    if(NAV.length>1 && HOSTED){ try{ parent.__quizPush && parent.__quizPush(); }catch(_){} }
   }
   NAMES.forEach(n=>{
     const f = window[n]; if(typeof f!=="function") return;
