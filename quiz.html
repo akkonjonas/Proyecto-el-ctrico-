@@ -422,6 +422,8 @@ body.asheet .chatin{bottom:0;padding-bottom:calc(8px + env(safe-area-inset-botto
 .nempty{text-align:center;color:var(--mut);padding:22px 10px;font-size:14px;line-height:1.5}.nempty span{display:block;font-size:30px}
 @media(max-width:340px){.ngrid{grid-template-columns:1fr}}
 .nintro{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin-bottom:12px;font-size:13.5px}.nintro summary{cursor:pointer;font-weight:600;color:var(--mut)}.nintro p{margin:8px 0 2px;line-height:1.5}
+#chat .msg{scroll-margin-top:14px}body.asheet #chat .msg{scroll-margin-top:72px}
+.asfb{font-size:17px!important;line-height:1}
 </style>
 </head>
 <body>
@@ -1708,7 +1710,7 @@ function asistAnswer(q){
 
 /* ---- pantalla de chat ---- */
 let CHAT = [];
-const SUGG = ["¿Cómo se calcula la caída de tensión?","Diferencia entre ITM e ID","Paso a paso del proyecto monofásico","¿Qué es la Sla y para qué sirve?","Corriente de 2200 VA a 220 V","¿Qué puede hacer un Categoría III?","¿Qué cable uso para un circuito de 4 mm²?"];
+const SUGG = ["Diferencia entre ITM e ID","Corriente de 2200 VA a 220 V","¿Qué puede hacer un Categoría III?","¿Cómo se calcula la caída de tensión?","Paso a paso del proyecto monofásico","¿Qué es la Sla y para qué sirve?","¿Qué cable uso para un circuito de 4 mm²?"];
 function chatMsgHTML(m){
   if(m.role==="u") return `<div class="msg u">${esc(m.t)}</div>`;
   return `<div class="msg a"><div class="av">⚡</div><div class="bub">${m.html}${(m.follow&&m.follow.length)?`<div class="refs"><small class="src" style="display:block;margin-bottom:4px">Seguí preguntando:</small>${m.follow.map(f=>`<button class="rc" onclick="askIA(this.dataset.q)" data-q="Explicame: ${esc(f)}">❓ ${esc(f.length>38?f.slice(0,36)+"…":f)}</button>`).join("")}</div>`:""}</div></div>`;
@@ -1717,13 +1719,14 @@ function screenAsistente(){
   if(needLogin()) return;
   setNav("ia");
   app.innerHTML = `
-  <div class="top"><div class="brand">⚡ Vol<span style="color:var(--acc)">ti</span><small class="vsub">asistente</small></div><div style="display:flex;gap:6px"><button class="chip" onclick="CHAT=[];screenAsistente()" style="cursor:pointer">🗑 Nueva</button>${ASHEET?`<button class="chip" onclick="parent.__asistClose()" style="cursor:pointer" aria-label="Cerrar">✕</button>`:""}</div></div>
+  <div class="top"><div class="brand">⚡ Vol<span style="color:var(--acc)">ti</span><small class="vsub">asistente</small></div><div style="display:flex;gap:6px"><button class="chip" onclick="CHAT=[];screenAsistente()" style="cursor:pointer">🗑 Nueva</button>${ASHEET?`<button class="chip asfb" onclick="asistFull()" style="cursor:pointer" aria-label="Pantalla completa" title="Pantalla completa">${ASFULL?"⤡":"⤢"}</button><button class="chip" onclick="parent.__asistClose()" style="cursor:pointer" aria-label="Cerrar">✕</button>`:""}</div></div>
   <div id="chat">${CHAT.length ? CHAT.map(chatMsgHTML).join("") : `
     <div class="msg a"><div class="av">⚡</div><div class="bub"><p><b>Hola, ${esc(db.current)}.</b> Soy <b>Volti</b>, tu asistente del curso. Respondo <b>solo con lo que está en tus resúmenes, proyectos y normas</b>: explico, muestro fórmulas y tablas, comparo conceptos y hago cuentas con los métodos del curso.</p><p>Probá con una de estas:</p>
-      <div class="refs">${SUGG.map(s=>`<button class="rc" onclick="askIA(this.dataset.q)" data-q="${esc(s)}">${esc(s)}</button>`).join("")}</div></div></div>`}</div>
+      <div class="refs">${SUGG.slice(0,3).map(s=>`<button class="rc" onclick="askIA(this.dataset.q)" data-q="${esc(s)}">${esc(s)}</button>`).join("")}</div></div></div>`}</div>
   <div class="chatin"><input id="qi" class="in" placeholder="Preguntá sobre el curso…" autocomplete="off" enterkeyhint="send"><button class="btn" id="qs" onclick="askIA()">➤</button></div>`;
   $("#qi").addEventListener("keydown", e => { if(e.key==="Enter") askIA(); });
-  const last = document.querySelector("#chat .msg:last-child"); if(last) window.scrollTo(0, document.body.scrollHeight); else window.scrollTo(0,0);
+  const as = document.querySelectorAll("#chat .msg.a"), la = CHAT.length ? as[as.length-1] : null;
+  if(la) requestAnimationFrame(()=>la.scrollIntoView({block:"start"})); else window.scrollTo(0,0);
 }
 function askIA(txt){
   const inp = $("#qi"); const q = (txt || (inp ? inp.value : "")).trim();
@@ -2150,14 +2153,19 @@ function licWA(){
 window.__licWA = licWA;
 
 /* ---------- asistente en burbuja (lo abre Electro JS desde cualquier pestaña) ---------- */
-let ASHEET = false, ASAVED = null;
+let ASHEET = false, ASAVED = null, ASFULL = false;
+function asistFull(){
+  ASFULL = !ASFULL;
+  try { window.parent.__asistFull && window.parent.__asistFull(ASFULL); } catch(_){}
+  const b = document.querySelector(".asfb"); if(b){ b.textContent = ASFULL ? "⤡" : "⤢"; b.title = ASFULL ? "Achicar" : "Pantalla completa"; }
+}
 window.__asistOpen = function(sheet){
   ASHEET = !!sheet; ASAVED = S;
   document.body.classList.toggle("asheet", ASHEET);
   screenAsistente();
 };
 window.__asistClose = function(){
-  const was = ASHEET; ASHEET = false; document.body.classList.remove("asheet");
+  const was = ASHEET; ASHEET = false; ASFULL = false; document.body.classList.remove("asheet");
   if(ASAVED){ S = ASAVED; ASAVED = null; if(S.done) next(); else screenQuestion(); return was; }
   if(!(window.__quizBack && window.__quizBack())) screenHome();
   return was;

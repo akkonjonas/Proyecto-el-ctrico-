@@ -296,6 +296,10 @@ footer{border-top:1px solid var(--ln);text-align:center;color:var(--mut);font-si
 #asBack[hidden]{display:none}
 body.asist #vQuiz{top:auto!important;left:auto;right:12px;bottom:calc(126px + env(safe-area-inset-bottom));width:min(370px,calc(100vw - 24px));height:min(560px,calc(100dvh - 210px));z-index:62;border-radius:20px;border:1px solid #f5b301;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 24px rgba(245,179,1,.25);transform-origin:calc(100% - 30px) calc(100% + 60px);animation:calcIn .35s cubic-bezier(.2,1.3,.4,1)}
 body.asist #vQuiz.asout{animation:calcOut .22s ease-in forwards}
+body.asist.asfull #vQuiz{top:0!important;left:0;right:0;bottom:0;width:100%;height:100%;height:100dvh;border-radius:0;border:0;z-index:300;transform-origin:center}
+body.asist.asfull #vQuiz.fzin{animation:fzIn .3s cubic-bezier(.2,.9,.3,1)}body.asist:not(.asfull) #vQuiz.fzin{animation:fzOut .3s cubic-bezier(.2,.9,.3,1)}
+@keyframes fzIn{from{transform:scale(.92);opacity:.6}}@keyframes fzOut{from{transform:scale(1.06);opacity:.6}}
+body.asfull #asBub,body.asfull #calcBub{visibility:hidden}
 #asBub.open{transform:rotate(-12deg) scale(.92)}
 @keyframes asUp{from{transform:translateY(100%)}}
 @media(prefers-reduced-motion:reduce){#asBub,.licbar,body.asist #vQuiz{animation:none}}
@@ -1450,11 +1454,13 @@ function calcOpen(){
   document.getElementById("calcBub").classList.add("open");
   calcShow();
 }
-let CALC_NAV = false;
+/* un solo paso de "atrás" para las ventanas flotantes (calculadora / Volti) */
+let BUB_NAV = false;
+function panelNavEnsure(){ if(BUB_NAV || typeof navPush!=='function') return; BUB_NAV = true; navPush(()=>{ BUB_NAV = false; calcClose(true); asistClose(true); }); }
+function panelNavRelease(){ if(!BUB_NAV) return; BUB_NAV = false; try{ navBack(); }catch(e){} }
 function calcClose(fromNav){
   const b = document.getElementById("calcBox"); if(!b || b.classList.contains("out")) return;
-  if(!fromNav && CALC_NAV){ CALC_NAV = false; try{ navBack(); }catch(e){} }
-  CALC_NAV = false;
+  if(!fromNav) panelNavRelease();
   b.classList.add("out"); setTimeout(()=>b.remove(), 220);
   const f = document.getElementById("calcBub"); if(f) f.classList.remove("open");
 }
@@ -1516,7 +1522,7 @@ function calcShow(eq){
 }
 function calcShake(){ const b = document.getElementById("calcBox"); if(!b) return; b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); }
 
-document.getElementById('calcBub').onclick=()=>{if(document.getElementById('calcBox')){calcClose();return}if(document.body.classList.contains('asist'))asistClose(false);calcOpen();if(typeof navPush==='function'){CALC_NAV=true;navPush(()=>{if(CALC_NAV){CALC_NAV=false;calcClose(true)}})}};
+document.getElementById('calcBub').onclick=()=>{if(document.getElementById('calcBox')&&!document.getElementById('calcBox').classList.contains('out')){calcClose();return}if(document.body.classList.contains('asist'))asistClose(true);calcOpen();panelNavEnsure()};
 
 /* ---------- asistente en burbuja ---------- */
 let QST={q:false,nav:'home'};
@@ -1531,24 +1537,26 @@ function bubSync(){
 }
 function asistOpen(){
   if(document.body.classList.contains('asist')){asistClose(false);return}
-  if(document.getElementById('calcBox'))calcClose();
+  if(document.getElementById('calcBox'))calcClose(true);
   if(curTab==='quiz'){try{document.getElementById('qFrame').contentWindow.__asistOpen(false)}catch(e){}return}
   ensureQuizFrame();
   const go=()=>{try{document.getElementById('qFrame').contentWindow.__asistOpen(true)}catch(e){}};
   document.body.classList.add('asist');$('vQuiz').classList.remove('asout');$('vQuiz').hidden=false;$('qLoad').hidden=true;$('asBub').classList.add('open');bubSync();
   if(qLd)go();else{const f=document.getElementById('qFrame');f.addEventListener('load',()=>setTimeout(go,50),{once:true})}
-  navPush(()=>asistClose(true));
+  panelNavEnsure();
 }
 function asistClose(fromNav){
   if(!document.body.classList.contains('asist'))return;
   $('asBub').classList.remove('open');
-  const v=$('vQuiz'),done=()=>{document.body.classList.remove('asist');v.classList.remove('asout');if(curTab!=='quiz')v.hidden=true};
+  const v=$('vQuiz'),done=()=>{document.body.classList.remove('asist','asfull');v.classList.remove('asout');if(curTab!=='quiz')v.hidden=true};
+  v.classList.remove('fzin');
   if(curTab!=='quiz'){v.classList.add('asout');setTimeout(done,220)}else done();
   try{document.getElementById('qFrame').contentWindow.__asistClose()}catch(e){}
   bubSync();
-  if(!fromNav)navBack();
+  if(!fromNav)panelNavRelease();
 }
 window.__asistClose=()=>asistClose(false);
+window.__asistFull=on=>{const v=$('vQuiz');v.classList.remove('fzin');void v.offsetWidth;document.body.classList.toggle('asfull',!!on);v.classList.add('fzin')};
 $('asBub').onclick=asistOpen;$('asBack').onclick=()=>asistClose(false);
 setInterval(bubSync,1500);setTimeout(bubSync,600);
 
