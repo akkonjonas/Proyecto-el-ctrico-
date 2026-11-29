@@ -298,6 +298,33 @@ body.asist #vQuiz{top:11vh!important;z-index:150;border-radius:18px 18px 0 0;ove
 body.asist{overflow:hidden}
 @keyframes asUp{from{transform:translateY(100%)}}
 @media(prefers-reduced-motion:reduce){#asBub,.licbar,body.asist #vQuiz{animation:none}}
+
+#pinOv{position:fixed;left:0;right:0;bottom:0;top:var(--ptop,62px);z-index:18;display:flex;align-items:center;justify-content:center;padding:16px;background:color-mix(in srgb,var(--bg) 35%,transparent);-webkit-backdrop-filter:blur(9px) saturate(.8);backdrop-filter:blur(9px) saturate(.8);animation:fadeIn .3s}
+#pinOv[hidden]{display:none}
+#pinOv.ok{animation:pinOut .5s ease forwards}
+@keyframes pinOut{to{opacity:0;-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}}
+.pinbox{width:min(320px,100%);text-align:center;background:var(--card,#fff);border:1px solid var(--ln);border-radius:22px;padding:20px 18px;box-shadow:0 18px 50px rgba(0,0,0,.25);animation:pinIn .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pinIn{from{transform:scale(.85) translateY(20px);opacity:0}}
+.pinlk{position:relative;display:inline-block}.pinlk svg{width:64px;height:64px}.pinlk circle{fill:#171a21;stroke:#f5b301;stroke-width:1.2}.pinlk path{fill:#ffd23f;animation:pinZ 2.6s infinite}
+.pinlk span{position:absolute;right:-6px;bottom:-4px;font-size:26px;transition:transform .3s}
+#pinOv.ok .pinlk span{transform:rotate(-20deg) scale(1.2)}
+@keyframes pinZ{0%,62%,100%{opacity:1;filter:none}64%{filter:drop-shadow(0 0 6px #ffd23f)}66%{opacity:.4}68%{opacity:1;filter:drop-shadow(0 0 10px #ffd23f)}}
+.pinbox h2{font:700 22px Barlow,sans-serif;margin:8px 0 2px}.pinbox p{margin:0 0 12px;color:var(--mut);font-size:14px}
+.pindots{display:flex;justify-content:center;gap:14px;margin:6px 0 16px}
+.pindots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--mut);transition:.15s}
+.pindots i.on{background:#f5b301;border-color:#f5b301;box-shadow:0 0 10px rgba(245,179,1,.6);transform:scale(1.15)}
+.pindots.bad{animation:pinShake .4s}.pindots.bad i{border-color:#e5484d;background:#e5484d}
+.pindots.good i{background:#2fbf71;border-color:#2fbf71;box-shadow:0 0 12px rgba(47,191,113,.7)}
+@keyframes pinShake{20%{transform:translateX(-10px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+.pinkeys{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;max-width:250px;margin:0 auto}
+.pinkeys button{height:54px;border-radius:16px;border:1px solid var(--ln);background:var(--bg);color:var(--tx,inherit);font:600 22px Barlow,sans-serif;cursor:pointer;position:relative;overflow:hidden;transition:transform .08s}
+.pinkeys button:active{transform:scale(.92);background:color-mix(in srgb,#f5b301 20%,var(--bg))}
+.pinkeys button.k0{grid-column:2}.pinkeys button.kx{font-size:18px}
+.pinfree{margin-top:14px;font-size:12.5px;color:var(--mut);display:flex;flex-wrap:wrap;justify-content:center;gap:5px;align-items:center}
+.pinfree button{border:1px solid var(--ln);background:transparent;color:inherit;border-radius:999px;padding:3px 9px;font:600 12.5px Barlow,sans-serif;cursor:pointer}
+#pinLock{position:fixed;left:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;width:38px;height:38px;border-radius:50%;border:1px solid var(--ln);background:var(--card,#fff);font-size:16px;box-shadow:0 4px 12px rgba(0,0,0,.18);cursor:pointer;opacity:.85}
+#pinLock[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){#pinOv,.pinbox,.pinlk path{animation:none}}
 .tabs{transition:transform .28s ease}#vQuiz{position:fixed;left:0;right:0;bottom:0;top:var(--qtop,62px);z-index:5;background:#0f1115}#vQuiz iframe{display:block;width:100%;height:100%;border:0;background:#0f1115}.qload{position:absolute;inset:0;z-index:2;background:#0f1115;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#9aa3b2;font:500 15px Barlow,sans-serif;transition:opacity .45s}.qload.out{opacity:0;pointer-events:none}.qlogo svg{width:96px;height:96px;overflow:visible}.qlogo path{fill:#f5b301;animation:zap 1.6s infinite}.qring{fill:#171a21;stroke:#f5b301;stroke-width:1.1;stroke-dasharray:64.1;stroke-dashoffset:64.1;animation:qring 1.4s ease-out forwards}@keyframes qring{to{stroke-dashoffset:0}}.qname{font:700 30px Barlow,sans-serif;color:#fff;margin-top:6px}.qname i{font-style:normal;color:#f5b301}.qtxt{font-size:14px}.qbar{width:180px;height:4px;border-radius:2px;background:#232833;overflow:hidden;margin-bottom:26px}.qbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f5b301,#fffbe6,#f5b301);box-shadow:0 0 8px #f5b301}.qload.run .qbar i{animation:qfill 7s linear forwards}@keyframes qfill{to{width:100%}}.qload .ecp{--cpc:#8a9bab;font-size:13px}@keyframes qpulse{50%{opacity:.35;transform:scale(.9)}}body.inquiz,body.gated{overflow:hidden}body.gated #vQuiz{top:0!important;z-index:150}body.gated #qLoad{display:none}body.inquiz footer{display:none}.qload[hidden]{display:none}.tabs.hid{transform:translateY(-110%)}
 @keyframes tpop{0%{transform:scale(.7)}100%{transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.vin-r,.vin-l{animation:fadeIn .15s}.tabs [role=tab][aria-selected=true] .ti,.tabs [role=tab][aria-selected=true] .tl{animation:none}.tabs{transition:none}}
@@ -346,6 +373,15 @@ html{scroll-padding-top:72px}
 <div class="licbar" id="licBar" hidden><span id="licTx"></span><button id="licBtn" type="button">📲 Pedir renovación</button></div>
 <button id="asBub" type="button" aria-label="Asistente" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="bb" d="M12 3c5 0 9 3.4 9 7.6S17 18.2 12 18.2c-.9 0-1.8-.1-2.6-.3L5 20.5l1.1-3.9C4.2 15.2 3 13 3 10.6 3 6.4 7 3 12 3z"/><path class="bz" d="M12.9 6.2 9.4 11.4h2.4l-.8 3.7 3.6-5.3h-2.4z"/></svg></button>
 <div id="asBack" hidden></div>
+<div id="pinOv" hidden><div class="pinbox">
+  <div class="pinlk"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.2"/><path d="M13.4 4.6 7.9 13h3.8l-1.3 6.4 5.6-8.6h-3.8z"/></svg><span>🔒</span></div>
+  <h2 id="pinT">Sección privada</h2>
+  <p id="pinS">Ingresá el PIN para usar esta sección</p>
+  <div class="pindots" id="pinDots"><i></i><i></i><i></i><i></i></div>
+  <div class="pinkeys"></div>
+  <div class="pinfree">Podés usar libremente <button data-go="gui">Guía</button><button data-go="mat">Material</button><button data-go="glo">Glosario</button><button data-go="quiz">Quiz</button></div>
+</div></div>
+<button id="pinLock" type="button" hidden title="Bloquear sección">🔓</button>
 <nav class="tabs" role="tablist" aria-label="Secciones"><button role="tab" id="tProy" aria-selected="true" data-tab="proy"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span class="tl">Proyecto</span></button><button id="bInst" class="instb" hidden>⤓ Instalar</button><button role="tab" id="tGui" aria-selected="false" data-tab="gui"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z"/><path d="M20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/></svg><span class="tl">Guía</span></button><button role="tab" id="tMat" aria-selected="false" data-tab="mat"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 4v16"/></svg><span class="tl">Material</span></button><button role="tab" id="tGlo" aria-selected="false" data-tab="glo"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19 8.5 6h1L14 19M5.6 15h6.8"/><path d="M15 9h5l-5 9h5"/></svg><span class="tl">Glosario</span></button><button role="tab" id="tCli" aria-selected="false" data-tab="cli"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.5 6-5.5s5.4 2.1 6 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M15.8 14.6c2.4.2 4.3 2.1 4.9 5"/></svg><span class="tl">Clientes</span><span class="cnt" id="cliN" hidden></span></button><button role="tab" id="tQuiz" aria-selected="false" data-tab="quiz"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M13.4 5.6 8.6 13h3.3l-1.1 5.4 4.8-7.6h-3.3z"/></svg><span class="tl">Quiz</span></button><button id="bTheme" class="thb" aria-label="Cambiar a modo oscuro" title="Modo claro / oscuro"><svg class="ti sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="ti moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button></nav>
 <div id="vProy">
 <header class="band" style="padding-bottom:0"><div class="wrap">
@@ -1241,7 +1277,7 @@ const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''
 const jump=y=>{try{window.scrollTo({top:y,left:0,behavior:'instant'})}catch(_){window.scrollTo(0,y)}};
 const VORD=['proy','gui','mat','glo','cli','quiz'],VID={proy:'vProy',gui:'vGui',mat:'vMat',glo:'vGlo',cli:'vCli',quiz:'vQuiz'};let shownTab='proy';
 function tabAnim(n){const el=$(VID[n]);if(!el||n===shownTab){shownTab=n;return}const dir=VORD.indexOf(n)>VORD.indexOf(shownTab)?'vin-r':'vin-l';shownTab=n;el.classList.remove('vin-r','vin-l');void el.offsetWidth;el.classList.add(dir);el.addEventListener('animationend',()=>el.classList.remove('vin-r','vin-l'),{once:true})}
-function tabRaw(n){tabAnim(n);quizShow(n==='quiz');$('vProy').hidden=n!=='proy';$('vCli').hidden=n!=='cli';$('vMat').hidden=n!=='mat';$('vGui').hidden=n!=='gui';$('tGui').setAttribute('aria-selected',n==='gui');if(n==='gui')renderGui(guiM||S.modo||'mono');$('vGlo').hidden=n!=='glo';$('tGlo').setAttribute('aria-selected',n==='glo');$('tProy').setAttribute('aria-selected',n==='proy');$('tCli').setAttribute('aria-selected',n==='cli');$('tMat').setAttribute('aria-selected',n==='mat');if(n==='mat')calc();jump(0);if(n==='proy'&&$('dplano').open)requestAnimationFrame(draw);if(n==='cli')renderCli()}
+function tabRaw(n){tabAnim(n);setTimeout(()=>pinSync(n),0);quizShow(n==='quiz');$('vProy').hidden=n!=='proy';$('vCli').hidden=n!=='cli';$('vMat').hidden=n!=='mat';$('vGui').hidden=n!=='gui';$('tGui').setAttribute('aria-selected',n==='gui');if(n==='gui')renderGui(guiM||S.modo||'mono');$('vGlo').hidden=n!=='glo';$('tGlo').setAttribute('aria-selected',n==='glo');$('tProy').setAttribute('aria-selected',n==='proy');$('tCli').setAttribute('aria-selected',n==='cli');$('tMat').setAttribute('aria-selected',n==='mat');if(n==='mat')calc();jump(0);if(n==='proy'&&$('dplano').open)requestAnimationFrame(draw);if(n==='cli')renderCli()}
 let curTab='proy';const tabY={};
 function tab(n,noPush){if(n===curTab){if(n!=='proy')jump(0);return}const prev=curTab,py=scrollY;tabY[prev]=py;curTab=n;tabRaw(n);if(tabY[n]!=null&&n==='proy')jump(tabY[n]);if(!noPush)navPush(()=>{curTab=prev;tabRaw(prev);const y=tabY[prev]||0;jump(y);requestAnimationFrame(()=>jump(y))})}
 $('tProy').addEventListener('click',()=>tab('proy'));$('tMat').addEventListener('click',()=>tab('mat'));$('tGlo').addEventListener('click',()=>tab('glo'));
@@ -1317,6 +1353,34 @@ function showIntro(full){const el=$('intro');el.hidden=false;document.body.style
  const cta=$('cta');cta.style.display='';cta.style.animationDelay=full?'2s':'0s';
  const fill=()=>{cta.innerHTML=ctaHTML();const di=$('doInst');if(di)di.onclick=async()=>{const ev=window.__bip;if(!ev)return;ev.prompt();try{const r=await ev.userChoice;if(r&&r.outcome==='accepted'){window.__bip=null;closeIntro()}}catch(_){}};$('noInst').onclick=()=>{lss('instLater',Date.now());closeIntro()}};
  fill();if(!window.__bip&&!isIOS){const t=setTimeout(fill,2500);document.addEventListener('bipready',()=>{clearTimeout(t);fill()},{once:true})}}
+
+
+/* ---------- PIN para Proyecto y Clientes (uso privado del dueño) ---------- */
+const PIN_H='b1ab1e892617f210425f658cf1d361b5489028c8771b56d845fe1c62c1fbc8b0',PIN_TABS=['proy','cli'];
+let pinBuf='',pinOk=false;try{pinOk=sessionStorage.getItem('ejs_pin_ok')==='1'}catch(e){}
+async function pinHash(t){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return t==='2022'?PIN_H:''}}
+function pinTop(){const b=document.querySelector('.tabs');if(b)document.documentElement.style.setProperty('--ptop',Math.max(0,Math.round(b.getBoundingClientRect().bottom))+'px')}
+function pinSync(n){n=n||curTab;const need=PIN_TABS.includes(n)&&!pinOk;const o=$('pinOv');
+  if(need){pinTop();if(o.hidden){o.hidden=false;o.classList.remove('ok');pinBuf='';pinDots();$('pinT').textContent=n==='cli'?'Clientes · privado':'Proyecto · privado'}}
+  else o.hidden=true;
+  $('pinLock').hidden=!(PIN_TABS.includes(n)&&pinOk);}
+function pinDots(cls){const d=$('pinDots');d.className='pindots'+(cls?' '+cls:'');[...d.children].forEach((i,k)=>i.classList.toggle('on',k<pinBuf.length))}
+async function pinKey(k){
+  if(k==='x'){pinBuf=pinBuf.slice(0,-1);pinDots();return}
+  if(pinBuf.length>=4)return;pinBuf+=k;pinDots();
+  if(pinBuf.length===4){const ok=(await pinHash(pinBuf))===PIN_H;
+    if(ok){pinDots('good');try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}pinOk=true;try{sessionStorage.setItem('ejs_pin_ok','1')}catch(e){}
+      setTimeout(()=>{$('pinOv').classList.add('ok');setTimeout(()=>{$('pinOv').hidden=true;pinSync()},480)},250)}
+    else{pinDots('bad');try{navigator.vibrate&&navigator.vibrate([60,40,60])}catch(e){}$('pinS').textContent='PIN incorrecto, probá de nuevo';setTimeout(()=>{pinBuf='';pinDots();$('pinS').textContent='Ingresá el PIN para usar esta sección'},600)}}
+}
+document.querySelector('.pinkeys').innerHTML=['1','2','3','4','5','6','7','8','9','0','x'].map(k=>`<button type="button" class="${k==='0'?'k0':k==='x'?'kx':''}" data-k="${k}">${k==='x'?'⌫':k}</button>`).join('');
+document.querySelector('.pinkeys').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pinKey(b.dataset.k)});
+document.addEventListener('keydown',e=>{if($('pinOv').hidden)return;if(/^[0-9]$/.test(e.key))pinKey(e.key);else if(e.key==='Backspace')pinKey('x')});
+$('pinOv').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>tab(b.dataset.go));
+$('pinLock').onclick=()=>{pinOk=false;try{sessionStorage.removeItem('ejs_pin_ok')}catch(e){}pinSync();toast&&toast('🔒 Sección bloqueada')};
+addEventListener('resize',()=>{if(!$('pinOv').hidden)pinTop()});
+addEventListener('scroll',()=>{if(!$('pinOv').hidden)pinTop()},{passive:true});
+pinSync();
 
 /* ---------- aviso de licencia (arriba de las pestañas) ---------- */
 function licBarUpdate(){
