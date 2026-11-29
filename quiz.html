@@ -424,6 +424,10 @@ body.asheet .chatin{bottom:0;padding-bottom:calc(8px + env(safe-area-inset-botto
 .nintro{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin-bottom:12px;font-size:13.5px}.nintro summary{cursor:pointer;font-weight:600;color:var(--mut)}.nintro p{margin:8px 0 2px;line-height:1.5}
 #chat .msg{scroll-margin-top:14px}body.asheet #chat .msg{scroll-margin-top:72px}
 .asfb{font-size:17px!important;line-height:1}
+
+.rc.rsum{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--card2));color:var(--txt);font-weight:600}
+.vback{display:inline-block;margin:8px 0 10px;cursor:pointer;font-weight:600}
+.vres{animation:tribIn .35s ease both}.vres small{display:block;color:var(--acc);font-weight:700;font-size:12px}
 </style>
 </head>
 <body>
@@ -1611,7 +1615,7 @@ function itemsOf(d){
 function srcChip(d){
   if(d.type==="tabla" && d.src==="normas") return `<button class="rc" onclick="NQ='';screenNormas('res')">⚖️ Normas · resumen rápido</button>`;
   if(d.type==="tabla" && d.proj) return `<button class="rc" onclick="PTAB='${d.proj==="tri"?"tri":"mono"}';PSUB='${d.proj==="mono2"?"mono2":"mono1"}';screenProyecto()">📋 ${esc(d.plabel)} · tablas</button>`;
-  if(d.type==="item"||d.type==="form"||d.type==="tabla"){ const m = MODN(d.mod); return `<button class="rc" onclick="screenModule('${d.mod}','resumen')">${m.icon} Mód. ${m.n} · ${esc(m.name)}</button>`; }
+  if(d.type==="item"||d.type==="form"||d.type==="tabla"){ const m = MODN(d.mod); return `<button class="rc rsum" onclick="asistResumen('${d.mod}')">📖 Resumen · ${m.icon} Mód. ${m.n} · ${esc(m.name)}</button>`; }
   if(d.type==="paso") return `<button class="rc" onclick="PTAB='${d.proj==="tri"?"tri":"mono"}';PSUB='${d.proj==="mono2"?"mono2":"mono1"}';screenProyecto()">📋 ${esc(d.plabel)} · paso ${esc(d.n)}</button>`;
   if(d.type==="cat") return `<button class="rc" onclick="NQ='';screenNormas('cat3')">⚖️ ${esc(d.sec)} (Normas)</button>`;
   return `<button class="rc" onclick="NQ='${esc(norm(d.it.n).slice(0,30))}';screenNormas()">⚖️ ${esc(d.it.n)}</button>`;
@@ -1701,7 +1705,7 @@ function asistAnswer(q){
   }
   /* fuentes y seguimiento */
   const chips = [], seenC = new Set();
-  used.forEach(u => { const d = u.d; if(!d) return; const key = d.type==="tabla"?"t"+(d.src||d.proj||d.mod)+d.t.t:d.type==="paso"?d.proj+d.n:d.type==="norma"?d.it.n:d.type==="cat"?"cat":d.mod; if(seenC.has(key)||chips.length>=4) return; seenC.add(key); chips.push(srcChip(d)); });
+  used.forEach(u => { const d = u.d; if(!d || !d.mod || !(d.type==="item"||d.type==="form"||d.type==="tabla") || d.src || d.proj) return; const key = d.type==="tabla"?"t"+(d.src||d.proj||d.mod)+d.t.t:d.type==="paso"?d.proj+d.n:d.type==="norma"?d.it.n:d.type==="cat"?"cat":d.mod; if(seenC.has(key)||chips.length>=4) return; seenC.add(key); chips.push(srcChip(d)); });
   if(chips.length) html += `<div class="refs"><small class="src" style="display:block;margin-bottom:4px">Para estudiarlo en detalle:</small>${chips.join("")}</div>`;
   const rel = []; const seenS = new Set();
   res.slice(0,30).forEach(x => { if(x.d.type==="item" && x.d.sec && !seenS.has(x.d.sec) && rel.length<3 && !/memorizar|^[0-9 ]+$/.test(x.d.sec)){ seenS.add(x.d.sec); rel.push(x.d.sec); } });
@@ -1715,11 +1719,31 @@ function chatMsgHTML(m){
   if(m.role==="u") return `<div class="msg u">${esc(m.t)}</div>`;
   return `<div class="msg a"><div class="av">⚡</div><div class="bub">${m.html}${(m.follow&&m.follow.length)?`<div class="refs"><small class="src" style="display:block;margin-bottom:4px">Seguí preguntando:</small>${m.follow.map(f=>`<button class="rc" onclick="askIA(this.dataset.q)" data-q="Explicame: ${esc(f)}">❓ ${esc(f.length>38?f.slice(0,36)+"…":f)}</button>`).join("")}</div>`:""}</div></div>`;
 }
+function asistTop(){
+  return `<div class="top"><div class="brand">⚡ Vol<span style="color:var(--acc)">ti</span><small class="vsub">asistente</small></div><div style="display:flex;gap:6px"><button class="chip" onclick="CHAT=[];screenAsistente()" style="cursor:pointer">🗑 Nueva</button>${ASHEET?`<button class="chip asfb" onclick="asistFull()" style="cursor:pointer" aria-label="Pantalla completa" title="Pantalla completa">${ASFULL?"⤡":"⤢"}</button><button class="chip" onclick="parent.__asistClose()" style="cursor:pointer" aria-label="Cerrar">✕</button>`:""}</div></div>`;
+}
+
+/* resumen de un módulo dentro de Volti (solo el resumen) */
+function asistResumen(id){
+  const st = STUDYD[id], m = MOD_ITEMS.find(x=>x.id===id); if(!st || !m) return;
+  setNav("ia");
+  app.innerHTML = `${asistTop()}
+  <button class="chip vback" onclick="screenAsistente()">‹ Volver a la conversación</button>
+  <div class="mh vres"><div class="ico">${m.icon}</div><div><small>📖 Resumen · Módulo ${m.n}</small><h2>${esc(m.name)}</h2></div></div>
+  <div class="theory"><b>Objetivo:</b> ${esc(st.objetivo)}</div>
+  ${st.resumen.map(s=>`<div class="rs"><h3>${esc(s.t)}</h3><ul>${s.items.map(fmtItem).join("")}</ul></div>`).join("")}
+  ${(st.formulas&&st.formulas.length)?`<div class="sec">Fórmulas</div>${st.formulas.map(f=>`
+    <div class="fm"><h4>${esc(f.n)}</h4><div class="eq">${esc(f.f)}</div><p>${esc(f.u)}</p><p class="ex"><b>Ejemplo:</b> ${esc(f.e)}</p></div>`).join("")}`:""}
+  ${(st.tablas&&st.tablas.length)?`<div class="sec">Tablas</div>${st.tablas.map(tableHTML).join("")}`:""}
+  ${(st.claves&&st.claves.length)?`<div class="sec">Para memorizar</div><ul class="keys">${st.claves.map(c=>`<li>${esc(c)}</li>`).join("")}</ul>`:""}
+  <button class="chip vback" style="margin:14px 0 30px" onclick="screenAsistente()">‹ Volver a la conversación</button>`;
+  window.scrollTo(0,0);
+}
 function screenAsistente(){
   if(needLogin()) return;
   setNav("ia");
   app.innerHTML = `
-  <div class="top"><div class="brand">⚡ Vol<span style="color:var(--acc)">ti</span><small class="vsub">asistente</small></div><div style="display:flex;gap:6px"><button class="chip" onclick="CHAT=[];screenAsistente()" style="cursor:pointer">🗑 Nueva</button>${ASHEET?`<button class="chip asfb" onclick="asistFull()" style="cursor:pointer" aria-label="Pantalla completa" title="Pantalla completa">${ASFULL?"⤡":"⤢"}</button><button class="chip" onclick="parent.__asistClose()" style="cursor:pointer" aria-label="Cerrar">✕</button>`:""}</div></div>
+  ${asistTop()}
   <div id="chat">${CHAT.length ? CHAT.map(chatMsgHTML).join("") : `
     <div class="msg a"><div class="av">⚡</div><div class="bub"><p><b>Hola, ${esc(db.current)}.</b> Soy <b>Volti</b>, tu asistente del curso. Respondo <b>solo con lo que está en tus resúmenes, proyectos y normas</b>: explico, muestro fórmulas y tablas, comparo conceptos y hago cuentas con los métodos del curso.</p><p>Probá con una de estas:</p>
       <div class="refs">${SUGG.slice(0,3).map(s=>`<button class="rc" onclick="askIA(this.dataset.q)" data-q="${esc(s)}">${esc(s)}</button>`).join("")}</div></div></div>`}</div>

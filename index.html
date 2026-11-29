@@ -297,8 +297,8 @@ footer{border-top:1px solid var(--ln);text-align:center;color:var(--mut);font-si
 body.asist #vQuiz{top:auto!important;left:auto;right:12px;bottom:calc(126px + env(safe-area-inset-bottom));width:min(370px,calc(100vw - 24px));height:min(560px,calc(100dvh - 210px));z-index:62;border-radius:20px;border:1px solid #f5b301;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 24px rgba(245,179,1,.25);transform-origin:calc(100% - 30px) calc(100% + 60px);animation:calcIn .35s cubic-bezier(.2,1.3,.4,1)}
 body.asist #vQuiz.asout{animation:calcOut .22s ease-in forwards}
 body.asist.asfull #vQuiz{top:0!important;left:0;right:0;bottom:0;width:100%;height:100%;height:100dvh;border-radius:0;border:0;z-index:300;transform-origin:center}
-body.asist.asfull #vQuiz.fzin{animation:fzIn .3s cubic-bezier(.2,.9,.3,1)}body.asist:not(.asfull) #vQuiz.fzin{animation:fzOut .3s cubic-bezier(.2,.9,.3,1)}
-@keyframes fzIn{from{transform:scale(.92);opacity:.6}}@keyframes fzOut{from{transform:scale(1.06);opacity:.6}}
+#vQuiz.fzglow::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;border:2px solid #ffd23f;box-shadow:inset 0 0 36px rgba(255,210,63,.35);background:linear-gradient(115deg,transparent 30%,rgba(255,210,63,.28) 48%,rgba(255,250,220,.4) 50%,rgba(255,210,63,.28) 52%,transparent 70%) no-repeat;background-size:250% 100%;animation:fzg .9s ease-out forwards;z-index:3}
+@keyframes fzg{0%{opacity:1;background-position:120% 0}70%{opacity:1}100%{opacity:0;background-position:-60% 0}}
 body.asfull #asBub,body.asfull #calcBub{visibility:hidden}
 #asBub.open{transform:rotate(-12deg) scale(.92)}
 @keyframes asUp{from{transform:translateY(100%)}}
@@ -1549,14 +1549,27 @@ function asistClose(fromNav){
   if(!document.body.classList.contains('asist'))return;
   $('asBub').classList.remove('open');
   const v=$('vQuiz'),done=()=>{document.body.classList.remove('asist','asfull');v.classList.remove('asout');if(curTab!=='quiz')v.hidden=true};
-  v.classList.remove('fzin');
+  v.classList.remove('fzglow');
   if(curTab!=='quiz'){v.classList.add('asout');setTimeout(done,220)}else done();
   try{document.getElementById('qFrame').contentWindow.__asistClose()}catch(e){}
   bubSync();
   if(!fromNav)panelNavRelease();
 }
 window.__asistClose=()=>asistClose(false);
-window.__asistFull=on=>{const v=$('vQuiz');v.classList.remove('fzin');void v.offsetWidth;document.body.classList.toggle('asfull',!!on);v.classList.add('fzin')};
+window.__asistFull=on=>{
+  const v=$('vQuiz'),r1=v.getBoundingClientRect();
+  document.body.classList.toggle('asfull',!!on);
+  const r2=v.getBoundingClientRect();
+  const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  v.classList.remove('fzglow');void v.offsetWidth;v.classList.add('fzglow');setTimeout(()=>v.classList.remove('fzglow'),900);
+  if(red||!v.animate||!r2.width)return;
+  const gold='0 0 0 2px #ffd23f,0 0 34px rgba(255,210,63,.65)';
+  v.animate([
+    {transformOrigin:'0 0',transform:`translate(${r1.left-r2.left}px,${r1.top-r2.top}px) scale(${r1.width/r2.width},${r1.height/r2.height})`,borderRadius:on?'20px':'0px',boxShadow:gold},
+    {transformOrigin:'0 0',transform:'none',borderRadius:on?'0px':'20px',boxShadow:gold,offset:.75},
+    {transformOrigin:'0 0',transform:'none',borderRadius:on?'0px':'20px',boxShadow:on?'none':'0 18px 40px rgba(0,0,0,.5),0 0 24px rgba(245,179,1,.25)'}
+  ],{duration:460,easing:'cubic-bezier(.2,.9,.25,1)'});
+};
 $('asBub').onclick=asistOpen;$('asBack').onclick=()=>asistClose(false);
 setInterval(bubSync,1500);setTimeout(bubSync,600);
 
